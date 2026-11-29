@@ -8,6 +8,13 @@
 [ext_resource type="PackedScene" uid="uid://icjrhyhiqug2" path="res://Towers/main_tower.tscn" id="9_vef74"]
 [ext_resource type="PackedScene" uid="uid://nig3tvxblt2q" path="res://enemy/spawner/enemy_spawner.tscn" id="10_hve3p"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_wr4yg"]
+font_size = 50
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 30
+shadow_color = Color(0, 0, 0.05882353, 0)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_80nbo"]
 albedo_color = Color(0.44378507, 0.23394647, 0.71488047, 1)
 albedo_texture = ExtResource("1_e2o6t")
@@ -29,49 +36,77 @@ fog_density = 0.226
 fog_height = -4.0
 fog_height_density = 0.3711
 
-[sub_resource type="LabelSettings" id="LabelSettings_wr4yg"]
-font_size = 50
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 30
-shadow_color = Color(0, 0, 0.05882353, 0)
-
 [node name="Game" type="Node3D" unique_id=704866235 groups=["Game"]]
 script = ExtResource("1_ryrav")
+
+[node name="Coin_count" type="Label" parent="." unique_id=250939883]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -221.0
+offset_top = 33.0
+offset_right = -33.0
+offset_bottom = 102.0
+grow_horizontal = 0
+text = "Coins: 0"
+label_settings = SubResource("LabelSettings_wr4yg")
+horizontal_alignment = 2
+
+[node name="Label" type="Label" parent="." unique_id=996924675]
+unique_name_in_owner = true
+offset_left = 33.0
+offset_top = 33.0
+offset_right = 246.0
+offset_bottom = 102.0
+text = "Round: 1"
+label_settings = SubResource("LabelSettings_wr4yg")
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=2087324931]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -0.9)
 use_collision = true
+collision_layer = 17
+collision_mask = 17
 size = Vector3(103, 3, 84)
 material = ExtResource("1_feb5d")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=197245828]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 13, 41.0995)
 use_collision = true
+collision_layer = 17
+collision_mask = 17
 size = Vector3(102.5, 32, 0.001)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1518109868]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.9995, 13.5, -0.3500023)
 use_collision = true
+collision_layer = 17
+collision_mask = 17
 size = Vector3(0.001, 31, 83.1)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1994054209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19392776, 13.417418, -40.930386)
 use_collision = true
+collision_layer = 17
+collision_mask = 17
 size = Vector3(103.6, 31, 0.001)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=198798020]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.987854, 28.835335, 1.1382294)
 use_collision = true
+collision_layer = 17
+collision_mask = 17
 size = Vector3(118, 0.001, 91)
 material = SubResource("StandardMaterial3D_80nbo")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1121857891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.9995, 13.5, -0.8499985)
 use_collision = true
+collision_layer = 17
+collision_mask = 17
 size = Vector3(0.001, 31, 84.3)
 material = SubResource("StandardMaterial3D_80nbo")
 
@@ -88,15 +123,6 @@ environment = SubResource("Environment_wr4yg")
 transform = Transform3D(0.5071164, -0.86171794, 0.01658979, 0.023633704, 0.033144344, 0.99917114, -0.86155355, -0.5063039, 0.037173625, 2, 7, 0)
 shadow_enabled = true
 
-[node name="Label" type="Label" parent="." unique_id=996924675]
-unique_name_in_owner = true
-offset_left = 33.0
-offset_top = 33.0
-offset_right = 246.0
-offset_bottom = 102.0
-text = "Round: 1"
-label_settings = SubResource("LabelSettings_wr4yg")
-
 [node name="round_timer" type="Timer" parent="." unique_id=812880540]
 unique_name_in_owner = true
 wait_time = 10.0
@@ -110,8 +136,7 @@ collision_mask = 3
 [node name="enemy_spawner" parent="." unique_id=1980365295 instance=ExtResource("10_hve3p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048095986, 1.2503722, 39.950565)
 enemy_to_spawn = ExtResource("8_j5wjh")
-start_round = 2.0
-wait_time = 10.0
+wait_time = 2.0
 speed_increase_threshhold = 1.0
 
 [node name="enemy_spawner2" parent="." unique_id=1190050046 instance=ExtResource("10_hve3p")]

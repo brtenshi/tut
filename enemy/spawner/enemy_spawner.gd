@@ -21,6 +21,10 @@ func _ready():
 	%Timer.wait_time = wait_time
 	model.change_color(1, 1, 1)
 
+func _physics_process(delta):
+	if active:
+		model.change_color(1, 0, 0)
+
 func _on_timer_timeout() -> void:
 	if (round >= start_round):
 		active = true

@@ -33,8 +33,6 @@ func enemy_search():
 	else:
 		target = null
 
-
-
 func shoot_bullet():
 	const BULLET_3D = preload("uid://elhildpxvgrg")
 	var new_bullet = BULLET_3D.instantiate()

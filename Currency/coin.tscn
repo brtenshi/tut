@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://omhbxdops560"]
+
+[ext_resource type="PackedScene" uid="uid://8wtphhiexx33" path="res://Currency/coin_model.tscn" id="1_w4hjc"]
+[ext_resource type="Script" uid="uid://dhctfsuam0lwu" path="res://Currency/coin.gd" id="1_wwydd"]
+[ext_resource type="Script" uid="uid://lbtpkuw5n8qm" path="res://Currency/area_3d.gd" id="3_wwydd"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wr4yg"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nm8t1"]
+radius = 0.7441062
+
+[node name="Coin" type="RigidBody3D" unique_id=2143064371]
+collision_layer = 16
+collision_mask = 16
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 10
+script = ExtResource("1_wwydd")
+
+[node name="coin_model" parent="." unique_id=334007200 instance=ExtResource("1_w4hjc")]
+transform = Transform3D(5.582478e-16, 1.27712205e-08, -0.29217148, 0.29217148, -1.27712205e-08, 0, -1.27712205e-08, -0.29217148, -1.27712205e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2117749942]
+transform = Transform3D(0.6086112, 0, 0, 0, 0.6086112, 0, 0, 0, 0.6086112, 0, 0, 0)
+shape = SubResource("SphereShape3D_wr4yg")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1619094870]
+collision_layer = 256
+collision_mask = 256
+script = ExtResource("3_wwydd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=169278158]
+shape = SubResource("SphereShape3D_nm8t1")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

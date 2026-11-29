@@ -1,5 +1,10 @@
 extends CharacterBody3D
 
+@onready var game = get_node("/root/Game")
+@export var starting_coins = 10
+@export var tower_cost = 5
+var coins = starting_coins
+
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
@@ -15,6 +20,7 @@ func _unhandled_input(event):
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 func _physics_process(delta):
+	game.update_coins(coins)
 	const SPEED = 11.0
 	
 	if is_on_floor():
@@ -55,9 +61,13 @@ func shoot_bullet():
 	
 func place_turret():
 	const turret = preload("res://Towers/tower.tscn")
-	var new_turret = turret.instantiate()
-	var game = get_tree().get_first_node_in_group("Game")
-	game.add_child(new_turret)
-	new_turret.global_transform = %Marker3D.global_transform
+	if coins >= tower_cost:
+		coins -= tower_cost
+		var new_turret = turret.instantiate()
+		var game = get_tree().get_first_node_in_group("Game")
+		game.add_child(new_turret)
+		new_turret.global_transform = %Marker3D.global_transform
+
 	
-	
+func grab_coin():
+	coins+=1

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://8wtphhiexx33"]
+
+[ext_resource type="PackedScene" uid="uid://dug3pljdnt3nu" path="res://Currency/coin_model.glb" id="1_eaiwt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rj3fo"]
+albedo_color = Color(0.90588236, 0.85882354, 0.4117647, 1)
+metallic = 0.9
+roughness = 0.45
+
+[sub_resource type="Animation" id="Animation_owxeu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hdfnj"]
+resource_name = "idle"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 1.5707964), Vector3(0, 4.712389, 1.5707964)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_imgok"]
+_data = {
+&"RESET": SubResource("Animation_owxeu"),
+&"idle": SubResource("Animation_hdfnj")
+}
+
+[node name="coin_model" unique_id=334007200 instance=ExtResource("1_eaiwt")]
+
+[node name="Cylinder_001" parent="." index="1" unique_id=595642915]
+surface_material_override/0 = SubResource("StandardMaterial3D_rj3fo")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2" unique_id=83266780]
+libraries/ = SubResource("AnimationLibrary_imgok")
+autoplay = &"idle"

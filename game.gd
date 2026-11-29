@@ -3,6 +3,7 @@ extends Node3D
 
 @onready var round_timer: Timer = %round_timer
 @onready var label = %Label
+@onready var coin_counter: Label = %Coin_count
 var player_score = 0
 var round = 1
 signal new_round
@@ -12,7 +13,10 @@ func _ready() -> void:
 
 func increase_score():
 	player_score+=1
-	label.text = "Score: " + str(player_score)
+	coin_counter.text = "Score: " + str(player_score)
+	
+func update_coins(coins):
+		coin_counter.text = "Coins: " + str(coins)
 
 func _on_mob_spawner_3d_mob_spawned(mob: Variant) -> void:
 	mob.died.connect(func on_mob_died():

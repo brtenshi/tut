@@ -10,7 +10,6 @@ var speed = 6.0
 @onready var target = get_node("/root/Game/main_tower")
 
 
-
 func _physics_process(delta):
 	var direction = global_position.direction_to(target.global_position)
 	direction.y = 0.0
@@ -21,10 +20,8 @@ func _physics_process(delta):
 func take_damage():
 	if health == 0:
 		return
-	
 	enemy_model.hurt()
 	health -= 1
-	
 	if health == 0:
 		set_physics_process(false)
 		gravity_scale = 1.0
@@ -33,13 +30,24 @@ func take_damage():
 		apply_central_impulse(direction * 10 + random_upward_force)
 		%Timer.start()
 		lock_rotation = false
+		spawn_coin()
+
+func spawn_coin():
+	const coin = preload("res://Currency/coin.tscn")
+	var new_coin = coin.instantiate()
+	var game = get_tree().get_first_node_in_group("Game")
+	game.add_child(new_coin)
+	new_coin.global_transform = self.global_transform
+	new_coin.global_position.y += 0.2
+	new_coin.linear_velocity.y = 5
+	new_coin.linear_velocity.x = 10*randf()-5
+	new_coin.linear_velocity.z = 10*randf()-5
 
 func _on_timer_timeout():
 	queue_free()
 	died.emit()
 
 func _on_body_entered(body: Node) -> void:
-	#queue_free()
 	if body.has_method("take_enemy_damage"):
 		body.take_enemy_damage()
 		queue_free()

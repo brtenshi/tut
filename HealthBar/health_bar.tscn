@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bjkhdoabmkkr" path="res://HealthBar/under_health.png" id="1_ejffy"]
 [ext_resource type="Texture2D" uid="uid://yd4a82wa035k" path="res://HealthBar/health.png" id="2_wcjfb"]
-[ext_resource type="Script" uid="uid://cqwytenc8o1ng" path="res://health_bar.gd" id="3_x8j54"]
+[ext_resource type="Script" uid="uid://cqwytenc8o1ng" path="res://HealthBar/health_bar.gd" id="3_x8j54"]
 
 [node name="HealthBar" type="TextureProgressBar" unique_id=1968053652]
 offset_right = 40.0
