@@ -14,8 +14,13 @@ func _physics_process(delta):
 	var direction = global_position.direction_to(target.global_position)
 	direction.y = 0.0
 	linear_velocity = direction * speed
-	enemy_model.rotation.y = Vector3.FORWARD.signed_angle_to(direction, Vector3.UP) 
+	enemy_model.rotation.y = Vector3.FORWARD.signed_angle_to(direction, Vector3.UP)
+	#self.rotation.y = Vector3.FORWARD.signed_angle_to(direction, Vector3.UP)  
 
+#func _integrate_forces(delta):
+	#var direction = global_position.direction_to(target.global_position)
+	#direction.y = 0.0
+	#linear_velocity = direction * speed
 
 func take_damage():
 	if health == 0:

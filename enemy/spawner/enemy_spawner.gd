@@ -1,4 +1,4 @@
-extends Node3D
+extends StaticBody3D
 
 
 signal enemy_spawned(enemy)
@@ -39,5 +39,5 @@ func _on_timer_timeout() -> void:
 
 func _on_game_new_round() -> void:
 	round += 1
-	if (fmod(round, speed_increase_threshhold) == 0):
+	if (fmod(round, speed_increase_threshhold) == 0) && active:
 		%Timer.wait_time *= speed_increase

@@ -10,7 +10,7 @@ height = 1.0
 radius = 2.0
 
 [node name="GroundTower" type="StaticBody3D" unique_id=2058698076]
-collision_layer = 0
+collision_layer = 16
 collision_mask = 0
 script = ExtResource("1_km4ea")
 
@@ -33,8 +33,8 @@ one_shot = true
 [node name="DetectionRadius" type="Area3D" parent="." unique_id=400908749]
 unique_name_in_owner = true
 transform = Transform3D(0.365, 0, 0, 0, 0.365, 0, 0, 0, 0.365, 0, 0, 0)
-collision_layer = 512
-collision_mask = 512
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionRadius" unique_id=1420929427]
 transform = Transform3D(10.06, 0, 0, 0, 10.06, 0, 0, 0, 10.06, 0, 0.5070963, 0)

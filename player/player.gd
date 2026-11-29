@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 @onready var game = get_node("/root/Game")
-@export var starting_coins = 10
+@export var starting_coins = 50
 @export var tower_cost = 5
 var coins = starting_coins
 
@@ -62,11 +62,11 @@ func shoot_bullet():
 func place_turret():
 	const turret = preload("res://Towers/tower.tscn")
 	if coins >= tower_cost:
-		coins -= tower_cost
 		var new_turret = turret.instantiate()
-		var game = get_tree().get_first_node_in_group("Game")
 		game.add_child(new_turret)
 		new_turret.global_transform = %Marker3D.global_transform
+		#need to check if turret actually spawned
+		coins -= tower_cost
 
 	
 func grab_coin():
