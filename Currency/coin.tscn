@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://8wtphhiexx33" path="res://Currency/coin_model.tscn" id="1_w4hjc"]
 [ext_resource type="Script" uid="uid://dhctfsuam0lwu" path="res://Currency/coin.gd" id="1_wwydd"]
-[ext_resource type="Script" uid="uid://lbtpkuw5n8qm" path="res://Currency/area_3d.gd" id="3_wwydd"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wr4yg"]
 
@@ -26,7 +25,6 @@ shape = SubResource("SphereShape3D_wr4yg")
 [node name="Area3D" type="Area3D" parent="." unique_id=1619094870]
 collision_layer = 0
 collision_mask = 4
-script = ExtResource("3_wwydd")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=169278158]
 shape = SubResource("SphereShape3D_nm8t1")

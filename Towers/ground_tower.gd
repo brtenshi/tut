@@ -1,6 +1,6 @@
 extends StaticBody3D
 
-const enemy = preload("res://mob/mob.gd")
+#const dwas = preload("res://mob/mob.gd")
 var radius = 30.0
 var damage = 1.0
 var target = null
