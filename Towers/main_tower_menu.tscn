@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://8dbrogfvoo15"]
+
+[ext_resource type="Script" uid="uid://b0jcslstdiyqn" path="res://Towers/main_tower_menu.gd" id="1_tge6s"]
+
+[node name="main_tower_menu" type="Control" unique_id=1395497252]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tge6s")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1459662847]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.5
+offset_top = -33.0
+offset_right = 50.5
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1302200979]
+layout_mode = 2
+
+[node name="start_round" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1535233405]
+layout_mode = 2
+text = "Start Round"
+
+[node name="cancel" type="Button" parent="MarginContainer/VBoxContainer" unique_id=487991553]
+layout_mode = 2
+text = "Cancel"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/start_round" to="." method="_on_start_round_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/cancel" to="." method="_on_cancel_pressed"]

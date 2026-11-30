@@ -4,19 +4,28 @@ extends Node3D
 @onready var round_timer: Timer = %round_timer
 @onready var label = %Label
 @onready var coin_counter: Label = %Coin_count
+@onready var round_timer_label: Label = %round_timer_label
 var player_score = 0
 var round = 1
+var round_running = false
 signal new_round
+signal round_start
 
-func _ready() -> void:
-	round_timer.start()
+#func _ready() -> void:
+	#round_timer.start()
+
+func _process(delta):
+	if round_running:
+		round_timer_label.text = "Round Time: " + str(snappedi(round_timer.time_left, 1))
+	else:
+		round_timer_label.text = ""
 
 func increase_score():
 	player_score+=1
 	coin_counter.text = "Score: " + str(player_score)
 	
 func update_coins(coins):
-		coin_counter.text = "Coins: " + str(coins)
+	coin_counter.text = "Coins: " + str(coins)
 
 func _on_mob_spawner_3d_mob_spawned(mob: Variant) -> void:
 	mob.died.connect(func on_mob_died():
@@ -41,3 +50,10 @@ func _on_timer_timeout() -> void:
 	round += 1
 	label.text = "Round: " + str(round)
 	new_round.emit()
+	round_running = false
+	
+func start_round():
+	if !round_running:
+		round_start.emit()
+		round_timer.start()
+		round_running = true

@@ -10,6 +10,7 @@ signal enemy_spawned(enemy)
 @export var enemy_to_spawn: PackedScene = null
 var active = false
 var round = 1.0
+var pause = true
 @export var start_round = 1.0
 @export var wait_time = 1.0
 @export var speed_increase_threshhold = 2.0
@@ -18,6 +19,7 @@ var round = 1.0
 
 func _ready():
 	game.connect("new_round", _on_game_new_round)
+	game.connect("round_start", _on_game_start_round)
 	%Timer.wait_time = wait_time
 	model.change_color(1, 1, 1)
 
@@ -30,14 +32,18 @@ func _on_timer_timeout() -> void:
 		active = true
 	if active:
 		model.change_color(1, 0, 0)
-		var new_enemy = enemy_to_spawn.instantiate()
-		add_child(new_enemy)
-		new_enemy.global_position = marker_3d.global_position
-		
-		enemy_spawned.emit(new_enemy)
+		if !pause:
+			var new_enemy = enemy_to_spawn.instantiate()
+			add_child(new_enemy)
+			new_enemy.global_position = marker_3d.global_position
+			enemy_spawned.emit(new_enemy)
 
 
 func _on_game_new_round() -> void:
 	round += 1
-	if (fmod(round, speed_increase_threshhold) == 0) && active:
+	pause = true
+	if (fmod(round, speed_increase_threshhold) == 0) and active:
 		%Timer.wait_time *= speed_increase
+
+func _on_game_start_round() -> void:
+	pause = false

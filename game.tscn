@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://nig3tvxblt2q" path="res://enemy/spawner/enemy_spawner.tscn" id="10_hve3p"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_wr4yg"]
+resource_local_to_scene = true
 font_size = 50
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
@@ -23,22 +24,18 @@ uv1_triplanar = true
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_wr4yg"]
 
 [sub_resource type="Environment" id="Environment_wr4yg"]
-background_mode = 1
 ambient_light_source = 2
-ambient_light_color = Color(0.47146028, 0.5350977, 0.46361434, 1)
-tonemap_mode = 1
-tonemap_exposure = 1.27
-tonemap_white = 1.14
-fog_enabled = true
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.6
 fog_mode = 1
-fog_density = 0.226
-fog_height = -4.0
-fog_height_density = 0.3711
+fog_density = 0.0
 
 [node name="Game" type="Node3D" unique_id=704866235 groups=["Game"]]
 script = ExtResource("1_ryrav")
 
-[node name="Coin_count" type="Label" parent="." unique_id=250939883]
+[node name="ui" type="Node3D" parent="." unique_id=1379196014]
+
+[node name="Coin_count" type="Label" parent="ui" unique_id=250939883]
 unique_name_in_owner = true
 anchors_preset = 1
 anchor_left = 1.0
@@ -52,7 +49,7 @@ text = "Coins: 0"
 label_settings = SubResource("LabelSettings_wr4yg")
 horizontal_alignment = 2
 
-[node name="Label" type="Label" parent="." unique_id=996924675]
+[node name="Label" type="Label" parent="ui" unique_id=996924675]
 unique_name_in_owner = true
 offset_left = 33.0
 offset_top = 33.0
@@ -60,6 +57,21 @@ offset_right = 246.0
 offset_bottom = 102.0
 text = "Round: 1"
 label_settings = SubResource("LabelSettings_wr4yg")
+
+[node name="round_timer_label" type="Label" parent="ui" unique_id=1575653192]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -207.5
+offset_top = -69.0
+offset_right = 207.5
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_wr4yg")
+horizontal_alignment = 1
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=2087324931]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -0.9)
@@ -115,17 +127,17 @@ shape = SubResource("WorldBoundaryShape3D_wr4yg")
 environment = SubResource("Environment_wr4yg")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=163292265]
-transform = Transform3D(0.5071164, -0.86171794, 0.01658979, 0.023633704, 0.033144344, 0.99917114, -0.86155355, -0.5063039, 0.037173625, 2, 7, 0)
-shadow_enabled = true
+transform = Transform3D(1, 0, 0, 0, -0.37460664, 0.92718387, 0, -0.92718387, -0.37460664, 0, 24, 0)
 
 [node name="round_timer" type="Timer" parent="." unique_id=812880540]
 unique_name_in_owner = true
 wait_time = 20.0
+one_shot = true
 
 [node name="main_tower" parent="." unique_id=1044767056 instance=ExtResource("9_vef74")]
 
 [node name="Player" parent="." unique_id=72928874 instance=ExtResource("1_80nbo")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 0, -2)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4, 0, 11)
 collision_mask = 3
 
 [node name="Spawners" type="Node3D" parent="." unique_id=244755918]
@@ -149,7 +161,7 @@ wait_time = 6.0
 speed_increase_threshhold = 6.0
 
 [node name="enemy_spawner3" parent="Spawners" unique_id=1845446895 instance=ExtResource("10_hve3p")]
-transform = Transform3D(-0.7071067, 0, 0.7071069, 0, 1, 0, -0.7071069, 0, -0.7071067, 50.7519, 1.2503722, -40.316093)
+transform = Transform3D(-0.6427876, 0, 0.76604456, 0, 1, 0, -0.76604456, 0, -0.6427876, 50.151905, 1.2503719, -40.316097)
 start_round = 6.0
 speed_increase_threshhold = 5.0
 speed_increase = 0.8
@@ -161,7 +173,7 @@ speed_increase_threshhold = 4.0
 speed_increase = 0.8
 
 [node name="enemy_spawner5" parent="Spawners" unique_id=460732108 instance=ExtResource("10_hve3p")]
-transform = Transform3D(-0.7071069, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071069, -50.198093, 1.2503722, -40.099434)
+transform = Transform3D(-0.7660445, 0, -0.6427875, 0, 1, 0, 0.6427875, 0, -0.7660445, -50.498074, 1.2503719, -40.599438)
 start_round = 8.0
 speed_increase_threshhold = 3.0
 speed_increase = 0.8
@@ -195,7 +207,7 @@ start_round = 20.0
 wait_time = 2.0
 
 [node name="enemy_spawner11" parent="Spawners" unique_id=1022035074 instance=ExtResource("10_hve3p")]
-transform = Transform3D(-0.7071067, 0, 0.7071069, 0, 1, 0, -0.7071069, 0, -0.7071067, 50.752, 11.25, -40.316)
+transform = Transform3D(-0.6427876, 0, 0.76604456, 0, 1, 0, -0.76604456, 0, -0.6427876, 50.151997, 11.25, -40.315998)
 start_round = 20.0
 wait_time = 2.0
 
@@ -205,7 +217,7 @@ start_round = 20.0
 wait_time = 2.0
 
 [node name="enemy_spawner13" parent="Spawners" unique_id=1519022994 instance=ExtResource("10_hve3p")]
-transform = Transform3D(-0.7071069, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071069, -50.198, 11.25, -40.099)
+transform = Transform3D(-0.7660445, 0, -0.6427875, 0, 1, 0, 0.6427875, 0, -0.7660445, -50.49802, 11.25, -40.598995)
 start_round = 20.0
 wait_time = 2.0
 

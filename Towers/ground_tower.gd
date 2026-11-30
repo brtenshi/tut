@@ -47,7 +47,9 @@ func spawn_tower():
 	pass
 
 func _on_detection_radius_body_entered(body: Node3D) -> void:
-		targetsList.append(body)
+	if body.has_method("take_damage") and body.has_method("get_dead"):
+		if !body.get_dead():
+			targetsList.append(body)
 
 
 func _on_detection_radius_body_exited(body: Node3D) -> void:

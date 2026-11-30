@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://dug3pljdnt3nu" path="res://Currency/coin_model.glb" id="1_eaiwt"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rj3fo"]
-albedo_color = Color(0.90588236, 0.85882354, 0.4117647, 1)
-metallic = 0.9
+albedo_color = Color(0.9438138, 0.9035085, 0.3754137, 1)
+metallic = 0.8
 roughness = 0.45
 
 [sub_resource type="Animation" id="Animation_owxeu"]

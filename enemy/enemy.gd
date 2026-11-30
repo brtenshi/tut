@@ -8,21 +8,31 @@ var speed = 6.0
 
 @onready var enemy_model: Node3D = %enemy_model
 @onready var target = get_node("/root/Game/main_tower")
+var dead = false
 
 
 func _physics_process(delta):
 	var direction = global_position.direction_to(target.global_position)
-	direction.y = 0.0
+	#direction.y = 0.0
 	linear_velocity = direction * speed
 	enemy_model.rotation.y = Vector3.FORWARD.signed_angle_to(direction, Vector3.UP)
 	#self.rotation.y = Vector3.FORWARD.signed_angle_to(direction, Vector3.UP)  
 
+
+func _process(delta):
+		if dead and (%Timer.time_left <= (2 * %Timer.wait_time/3)):
+			%HealthBar.disable()
+			print("work")
+		
 #func _integrate_forces(delta):
 	#var direction = global_position.direction_to(target.global_position)
 	#direction.y = 0.0
 	#linear_velocity = direction * speed
 
-func take_damage():
+func get_dead():
+	return dead
+
+func take_damage(body):
 	if health == 0:
 		return
 	enemy_model.hurt()
@@ -30,12 +40,14 @@ func take_damage():
 	if health == 0:
 		set_physics_process(false)
 		gravity_scale = 1.0
-		var direction = -1.0 * global_position.direction_to(target.global_position)
+		var direction = -1.0 * global_position.direction_to(body.global_position)
 		var random_upward_force = Vector3.UP * randf_range(1.0, 5.0)
 		apply_central_impulse(direction * 10 + random_upward_force)
 		%Timer.start()
 		lock_rotation = false
 		spawn_coin()
+		dead = true
+#		set_collision_layer_value(2, false) #different implementation of dead if I want other things to not collide with it
 
 func spawn_coin():
 	const coin = preload("res://Currency/coin.tscn")
@@ -53,6 +65,6 @@ func _on_timer_timeout():
 	died.emit()
 
 func _on_body_entered(body: Node) -> void:
-	if body.has_method("take_enemy_damage"):
+	if body.has_method("take_enemy_damage") and !dead:
 		body.take_enemy_damage()
 		queue_free()

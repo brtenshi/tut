@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://elhildpxvgrg"]
 
 [ext_resource type="Script" uid="uid://ctcrp4efdwnwe" path="res://player/bullet_3d.gd" id="1_hgguu"]
-[ext_resource type="PackedScene" uid="uid://yd32rpg0cu0" path="res://player/projectile/projectile_3d.tscn" id="1_kixxk"]
+[ext_resource type="PackedScene" uid="uid://c8lfnsvestkf2" path="res://Towers/bullet.glb" id="2_hgguu"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_htc8w"]
 radius = 0.104410544
@@ -16,7 +16,7 @@ script = ExtResource("1_hgguu")
 transform = Transform3D(2.675, 0, 0, 0, 2.675, 0, 0, 0, 2.675, 0, 0, 0)
 shape = SubResource("SphereShape3D_htc8w")
 
-[node name="Projectile3D" parent="." unique_id=122111408 instance=ExtResource("1_kixxk")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+[node name="bullet" parent="." unique_id=366919727 instance=ExtResource("2_hgguu")]
+transform = Transform3D(0.255, 0, 0, 0, 0.255, 0, 0, 0, 0.255, 0, 0, 0)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -14,6 +14,7 @@ func _physics_process(delta):
 
 
 func _on_body_entered(body):
-	if body.has_method("take_damage"):
-		body.take_damage()
-		queue_free()
+	if body.has_method("take_damage") and body.has_method("get_dead"):
+		if !body.get_dead():
+			body.take_damage(self)
+			queue_free()
