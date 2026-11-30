@@ -2,24 +2,21 @@ extends RigidBody3D
 
 signal died
 
-var max_health = 2.0
-var health = 2.0
-var speed = 6.0
-
+@export var max_health = 2.0
+var health = max_health
+@export var speed = 6.0
 @onready var enemy_model: Node3D = %enemy_model
 @onready var target = get_node("/root/Game/main_tower")
 var dead = false
 
-
-func _physics_process(delta):
+func _physics_process(_delta):
 	var direction = global_position.direction_to(target.global_position)
 	#direction.y = 0.0
 	linear_velocity = direction * speed
 	enemy_model.rotation.y = Vector3.FORWARD.signed_angle_to(direction, Vector3.UP)
 	#self.rotation.y = Vector3.FORWARD.signed_angle_to(direction, Vector3.UP)  
 
-
-func _process(delta):
+func _process(_delta):
 		if dead and (%Timer.time_left <= (2 * %Timer.wait_time/3)):
 			%HealthBar.disable()
 			print("work")

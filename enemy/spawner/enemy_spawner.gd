@@ -9,7 +9,7 @@ signal enemy_spawned(enemy)
 @onready var game = get_node("/root/Game")
 @export var enemy_to_spawn: PackedScene = null
 var active = false
-var round = 1.0
+var roundnum = 1.0
 var pause = true
 @export var start_round = 1.0
 @export var wait_time = 1.0
@@ -23,12 +23,12 @@ func _ready():
 	%Timer.wait_time = wait_time
 	model.change_color(1, 1, 1)
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if active:
 		model.change_color(1, 0, 0)
 
 func _on_timer_timeout() -> void:
-	if (round >= start_round):
+	if (roundnum >= start_round):
 		active = true
 	if active:
 		model.change_color(1, 0, 0)
@@ -40,9 +40,9 @@ func _on_timer_timeout() -> void:
 
 
 func _on_game_new_round() -> void:
-	round += 1
+	roundnum += 1
 	pause = true
-	if (fmod(round, speed_increase_threshhold) == 0) and active:
+	if (fmod(roundnum, speed_increase_threshhold) == 0) and active:
 		%Timer.wait_time *= speed_increase
 
 func _on_game_start_round() -> void:

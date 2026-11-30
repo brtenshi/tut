@@ -32,7 +32,7 @@ visible = false
 texture_under = SubResource("CompressedTexture2D_f2fdu")
 texture_progress = SubResource("CompressedTexture2D_v6n3e")
 character = NodePath("..")
-character_height = 8.0
+character_height = 9.0
 character_size = 20.0
 
 [node name="main_tower_menu" parent="." unique_id=1395497252 instance=ExtResource("4_v6n3e")]

@@ -6,7 +6,7 @@ extends Node3D
 @onready var coin_counter: Label = %Coin_count
 @onready var round_timer_label: Label = %round_timer_label
 var player_score = 0
-var round = 1
+var roundnum = 1
 var round_running = false
 signal new_round
 signal round_start
@@ -14,7 +14,7 @@ signal round_start
 #func _ready() -> void:
 	#round_timer.start()
 
-func _process(delta):
+func _process(_delta):
 	if round_running:
 		round_timer_label.text = "Round Time: " + str(snappedi(round_timer.time_left, 1))
 	else:
@@ -27,28 +27,30 @@ func increase_score():
 func update_coins(coins):
 	coin_counter.text = "Coins: " + str(coins)
 
-func _on_mob_spawner_3d_mob_spawned(mob: Variant) -> void:
-	mob.died.connect(func on_mob_died():
-		increase_score()
-		poof(mob.global_position)
-		)
-	poof(mob.global_position)
-	
 
-func poof(mob_global_position):
-	const SMOKE_PUFF = preload("uid://cjk3frr43yesb")
-	var poof = SMOKE_PUFF.instantiate()
-	add_child(poof)
-	poof.global_position = mob_global_position
+#vfx example
+#func _on_mob_spawner_3d_mob_spawned(mob: Variant) -> void:
+	#mob.died.connect(func on_mob_died():
+		#increase_score()
+		#poof(mob.global_position)
+		#)
+	#poof(mob.global_position)
+	#
+#
+#func poof(mob_global_position):
+	#const SMOKE_PUFF = preload("uid://cjk3frr43yesb")
+	#var poof = SMOKE_PUFF.instantiate()
+	#add_child(poof)
+	#poof.global_position = mob_global_position
 
 
-func _on_killplane_body_entered(body: Node3D) -> void:
+func _on_killplane_body_entered(_body: Node3D) -> void:
 	get_tree().reload_current_scene.call_deferred()
 
 
 func _on_timer_timeout() -> void:
-	round += 1
-	label.text = "Round: " + str(round)
+	roundnum += 1
+	label.text = "Round: " + str(roundnum)
 	new_round.emit()
 	round_running = false
 	

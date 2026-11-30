@@ -24,7 +24,7 @@ func enable():
 func disable():
 	enabled = false
 
-func _process(delta):
+func _process(_delta):
 	if enabled:
 		if not character or not camera:
 			return
@@ -39,8 +39,6 @@ func _process(delta):
 			global_position += Vector2(-get_rect().size.x / 2, 0)
 			
 			var distance = camera.global_transform.origin.distance_to(character.global_transform.origin)
-			#var scale_factor = clamp(1.0 - distance/size, min_scale, max_scale)
-			#scale = Vector2(scale_factor, scale_factor)
 			scale = Vector2(character_size/distance, character_size/distance)
 	else:
 		self.hide() #could replacec with animation
