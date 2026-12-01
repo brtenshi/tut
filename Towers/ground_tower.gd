@@ -1,16 +1,21 @@
 extends StaticBody3D
 
-#const dwas = preload("res://mob/mob.gd")
+@onready var ground_tower_menu: Control = %ground_tower_menu
+@onready var model: Node3D = %Standard_tower_model
 var radius = 30.0
 var damage = 1.0
 var target = null
 var targetsList = Array([], TYPE_OBJECT, "Node", null)
 var type = null
+var active = false
+var max_health = 10.0
+var health = max_health
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 #	%DetectionRadius.scale = (radius, radius, radius)
-	pass
+	disable_outline()
+	ground_tower_menu.hide()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -20,16 +25,29 @@ func _process(_delta: float) -> void:
 		look_at(target.global_position)
 		if %BulletTimer.is_stopped():
 			shoot_bullet()
+			health -= 1
+			if health == 0:
+				queue_free() #maybe more elaborate death later with timer and sound effect for feedback
+
+func activate():
+	active = true
+	change_color(0.78,0.0,0.78,1.0)
+	for mesh in model.get_children():
+		mesh.get_surface_override_material(0).transparency = 0
+	disable_outline()
 
 
 func enemy_search():
 	#maybe put on timer to not target switch too fast?
-	if targetsList != []:
+	if targetsList != [] and active:
 		for element in targetsList:
-			if target == null:
-				target = element
-			else: if global_position.distance_to(element.global_position) < global_position.distance_to(target.global_position):
-				target = element
+			if !element.get_dead(): #Shouldn't be possible to be added to targetsList without this method since has_method is checked when added
+				if target == null:
+					target = element
+				else: if global_position.distance_to(element.global_position) < global_position.distance_to(target.global_position):
+					target = element
+			else:
+				target = null
 	else:
 		target = null
 
@@ -43,16 +61,39 @@ func shoot_bullet():
 	
 	%BulletTimer.start()
 
-func spawn_tower():
-	pass
+#func spawn_tower(): #Am I using this for something?
+	#pass
 
 func _on_detection_radius_body_entered(body: Node3D) -> void:
 	if body.has_method("take_damage") and body.has_method("get_dead"):
 		if !body.get_dead():
 			targetsList.append(body)
 
-
 func _on_detection_radius_body_exited(body: Node3D) -> void:
 	targetsList.erase(body)
 	if targetsList == []:
 		target = null
+
+
+func enable_outline():
+	for mesh in model.get_children():
+		for outline_mesh in mesh.get_children():
+			outline_mesh.visible = true
+
+func disable_outline():
+	for mesh in model.get_children():
+		for outline_mesh in mesh.get_children():
+			outline_mesh.visible = false
+
+func change_color(r,g,b,a):
+	for mesh in model.get_children():
+		mesh.get_surface_override_material(0).albedo_color = Color(r, g, b, a)
+
+
+
+func interact(body):
+	if body.has_method("pause"):
+		body.pause()
+	ground_tower_menu.show()
+	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
+	#spawn tower menu that can spend coins to change tower properties

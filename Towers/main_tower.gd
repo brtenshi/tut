@@ -30,7 +30,9 @@ func disable_outline():
 		for outline_mesh in mesh.get_children():
 			outline_mesh.visible = false
 
-func interact():
+func interact(body):
+	if body.has_method("pause"):
+		body.pause()
 	main_tower_menu.show()
 	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
 	

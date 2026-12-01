@@ -2,23 +2,31 @@
 
 [ext_resource type="Script" uid="uid://cd1jaii2e7wq2" path="res://Towers/ground_tower.gd" id="1_km4ea"]
 [ext_resource type="PackedScene" uid="uid://4o3uq7bam7nb" path="res://Towers/tower_model.tscn" id="2_8ro8a"]
+[ext_resource type="Script" uid="uid://db2mydxdc0cqu" path="res://Towers/ground_tower_menu.gd" id="3_pajr1"]
+[ext_resource type="Texture2D" uid="uid://dj8mtdnue0l6j" path="res://HealthBar/tower_health.png" id="4_wvr23"]
+[ext_resource type="Script" uid="uid://cqwytenc8o1ng" path="res://HealthBar/health_bar.gd" id="5_mnaic"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wr4yg"]
+radius = 0.3
 height = 1.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wr4yg"]
 radius = 2.0
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wvr23"]
+load_path = "res://.godot/imported/under_health.png-f7a04d5e24961dc7ed9821c92cca01c0.ctex"
+
 [node name="GroundTower" type="StaticBody3D" unique_id=2058698076]
 collision_layer = 16
-collision_mask = 0
+collision_mask = 29
 script = ExtResource("1_km4ea")
 
 [node name="Standard_tower_model" parent="." unique_id=1789093904 instance=ExtResource("2_8ro8a")]
+unique_name_in_owner = true
 transform = Transform3D(0.5038991, 0.0067539066, -0.0074861976, -0.006392538, 0.50339395, 0.023867637, 0.007797046, -0.0237679, 0.5033788, -0.0029368014, 0.4463191, 0.24127145)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1825056113]
-transform = Transform3D(0.99979997, 0.013400584, -0.014853598, -0.012683599, 0.99879754, 0.047356445, 0.015470325, -0.047158536, 0.9987676, -0.0022170092, 0.4999677, 0.23873843)
+transform = Transform3D(2.029594, 0.0272032, -0.030152768, -0.031404756, 0.09573174, -2.0274987, -0.025747715, 2.0275593, 0.09613343, -0.0022170092, 0.4999677, 0.23873843)
 shape = SubResource("CapsuleShape3D_wr4yg")
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=1023134432]
@@ -27,7 +35,7 @@ transform = Transform3D(1, 7.642743e-15, 0, -7.642742e-15, 1, 0, 0, 0, 1, -0.002
 
 [node name="BulletTimer" type="Timer" parent="." unique_id=1213532197]
 unique_name_in_owner = true
-wait_time = 1.5
+wait_time = 1.2999999999999998
 one_shot = true
 
 [node name="DetectionRadius" type="Area3D" parent="." unique_id=400908749]
@@ -40,5 +48,51 @@ collision_mask = 2
 transform = Transform3D(10.06, 0, 0, 0, 10.06, 0, 0, 0, 10.06, 0, 0.5070963, 0)
 shape = SubResource("SphereShape3D_wr4yg")
 
+[node name="ground_tower_menu" type="Control" parent="." unique_id=1441687563]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_pajr1")
+
+[node name="MarginContainer" type="MarginContainer" parent="ground_tower_menu" unique_id=1785359891]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -21.5
+offset_right = 30.0
+offset_bottom = 21.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ground_tower_menu/MarginContainer" unique_id=714760957]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="ground_tower_menu/MarginContainer/VBoxContainer" unique_id=1699155317]
+layout_mode = 2
+
+[node name="cancel" type="Button" parent="ground_tower_menu/MarginContainer/VBoxContainer" unique_id=1846679452]
+layout_mode = 2
+text = "Cancel"
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1968053652 node_paths=PackedStringArray("character")]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture_under = SubResource("CompressedTexture2D_wvr23")
+texture_progress = ExtResource("4_wvr23")
+script = ExtResource("5_mnaic")
+character = NodePath("..")
+character_height = 1.5
+character_size = 7.0
+
 [connection signal="body_entered" from="DetectionRadius" to="." method="_on_detection_radius_body_entered"]
 [connection signal="body_exited" from="DetectionRadius" to="." method="_on_detection_radius_body_exited"]
+[connection signal="pressed" from="ground_tower_menu/MarginContainer/VBoxContainer/cancel" to="ground_tower_menu" method="_on_cancel_pressed"]

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://biwp4yi3va7xl" path="res://enemy/enemy_model.gd" id="2_7gpuf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fq8ps"]
+resource_local_to_scene = true
 metallic = 0.15
 metallic_specular = 0.0
 
@@ -121,7 +122,7 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_3xp2f"]
 resource_name = "hurt"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true

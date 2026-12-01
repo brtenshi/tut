@@ -9,6 +9,7 @@ extends TextureProgressBar
 var camera: Camera3D
 var enabled = true
 
+
 func _ready():
 	camera = get_viewport().get_camera_3d()
 	

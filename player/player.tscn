@@ -4,21 +4,23 @@
 [ext_resource type="Script" uid="uid://h7vbam6qxj0x" path="res://player/player.gd" id="1_rkbax"]
 [ext_resource type="Texture2D" uid="uid://cm6xf4lfge4rj" path="res://player/reticle.png" id="3_g1dw6"]
 [ext_resource type="AudioStream" uid="uid://cuo5a4svwlmh5" path="res://player/gun_shoot.wav" id="4_yw30f"]
-[ext_resource type="Script" uid="uid://fknq8o22qkq1" path="res://player/interactiondetection.gd" id="5_qjkh3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wr4yg"]
+
+[sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_wr4yg"]
+length = 15.90448
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_wr4yg"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_wr4yg"]
 size = Vector3(0.3, 0.3, 0.6154297)
 
-[sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_wr4yg"]
-length = 15.90448
+[sub_resource type="SphereShape3D" id="SphereShape3D_wr4yg"]
+radius = 0.61941445
 
 [node name="Player" type="CharacterBody3D" unique_id=72928874]
 collision_layer = 4
-collision_mask = 43
+collision_mask = 59
 script = ExtResource("1_rkbax")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=370930196]
@@ -36,6 +38,19 @@ transform = Transform3D(-0.2749009, 0, 0.0073834322, 0, 0.275, 0, -0.0073834322,
 [node name="Marker3D" type="Marker3D" parent="Camera3D" unique_id=859901469]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45225734, -0.22633421, -2.8457313)
+
+[node name="TurretSpawnPoint" type="Marker3D" parent="Camera3D" unique_id=362318567]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.5, -0.5, -5)
+
+[node name="Interactiondetection" type="Area3D" parent="Camera3D" unique_id=132946398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1119187, 0.21845293)
+collision_layer = 0
+collision_mask = 25
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/Interactiondetection" unique_id=597899974]
+transform = Transform3D(-0.99999994, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -0.99999994, 0, -1.3180127, 0)
+shape = SubResource("SeparationRayShape3D_wr4yg")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2128335754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -73,17 +88,16 @@ one_shot = true
 unique_name_in_owner = true
 stream = ExtResource("4_yw30f")
 
-[node name="Interactiondetection" type="Area3D" parent="." unique_id=132946398]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5789661, 0)
-collision_layer = 9
-collision_mask = 9
-script = ExtResource("5_qjkh3")
+[node name="Absorption_radius" type="Area3D" parent="." unique_id=1525989590]
+collision_layer = 0
+collision_mask = 64
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactiondetection" unique_id=597899974]
-transform = Transform3D(-0.99999994, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -0.99999994, 0, -1.3180127, 0)
-shape = SubResource("SeparationRayShape3D_wr4yg")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Absorption_radius" unique_id=2106812755]
+transform = Transform3D(8.435, 0, 0, 0, 8.435, 0, 0, 0, 8.435, 0, 0, 0)
+shape = SubResource("SphereShape3D_wr4yg")
 
-[connection signal="body_entered" from="Interactiondetection" to="." method="_on_interactiondetection_body_entered"]
-[connection signal="body_entered" from="Interactiondetection" to="Interactiondetection" method="_on_body_entered"]
-[connection signal="body_exited" from="Interactiondetection" to="." method="_on_interactiondetection_body_exited"]
-[connection signal="body_exited" from="Interactiondetection" to="Interactiondetection" method="_on_body_exited"]
+[connection signal="body_entered" from="Camera3D/Interactiondetection" to="." method="_on_interactiondetection_body_entered"]
+[connection signal="body_entered" from="Camera3D/Interactiondetection" to="Camera3D/Interactiondetection" method="_on_body_entered"]
+[connection signal="body_exited" from="Camera3D/Interactiondetection" to="." method="_on_interactiondetection_body_exited"]
+[connection signal="body_exited" from="Camera3D/Interactiondetection" to="Camera3D/Interactiondetection" method="_on_body_exited"]
+[connection signal="body_entered" from="Absorption_radius" to="." method="_on_absorption_radius_body_entered"]

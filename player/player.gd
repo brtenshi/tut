@@ -6,6 +6,7 @@ extends CharacterBody3D
 var coins = starting_coins
 var interacting: Node3D
 var paused = false
+var placingTurret = null
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -55,34 +56,51 @@ func _physics_process(delta):
 	move_and_slide()
 	
 	if !paused:
-		if Input.is_action_pressed("shoot") and %BulletTimer.is_stopped():
+		if Input.is_action_pressed("shoot") and %BulletTimer.is_stopped() and placingTurret == null:
 			shoot_bullet()
-			
 		if Input.is_action_just_pressed("place_turret"):
-			place_turret()
-		
+			if placingTurret == null:
+				place_turret()
+			else:
+				set_turret(placingTurret)
 		if Input.is_action_just_pressed("Interact") and interacting != null:
 			interact(interacting)
 
+
+#input functions
 func shoot_bullet():
 	const BULLET_3D = preload("uid://elhildpxvgrg")
 	var new_bullet = BULLET_3D.instantiate()
 	%Marker3D.add_child(new_bullet)
-	
 	new_bullet.global_transform = %Marker3D.global_transform
-	
 	%BulletTimer.start()
 	%AudioStreamPlayer.play()
-	
+
 func place_turret():
 	const turret = preload("res://Towers/tower.tscn")
-	if coins >= tower_cost:
-		var new_turret = turret.instantiate()
-		game.add_child(new_turret)
-		new_turret.global_transform = %Marker3D.global_transform
-		#need to check if turret actually spawned
+	if placingTurret == null:
+		if coins >= tower_cost:
+			var new_turret = turret.instantiate()
+			%TurretSpawnPoint.add_child(new_turret)
+			new_turret.global_transform = %TurretSpawnPoint.global_transform
+			placingTurret = new_turret
+			if new_turret.has_method("change_color"):
+				new_turret.disable_outline()
+				new_turret.change_color(0.78,0.78,0.78,0.4)
+
+func set_turret(turret):
+	#conditions for if turret can spawn (probably add an area to groundtower for collision and another for distance from other turrets and change its color to red and transparent if it is invalid)
+	if turret.has_method("activate"):
+		turret.activate()
 		coins -= tower_cost
-	
+	turret.reparent(game, true)
+	if placingTurret:
+		placingTurret = null
+
+func cancel_turret(turret):
+	turret.queue_free()
+
+
 func grab_coin():
 	coins+=1
 
@@ -94,9 +112,10 @@ func unpause():
 	paused = false
 	%Reticle.visible = true
 
+
 #interacting with objects
 func _on_interactiondetection_body_entered(body: Node3D) -> void:
-	if body.has_method("enable_outline"):
+	if body.has_method("enable_outline") and placingTurret == null:
 		body.enable_outline()
 		interacting = body
 func _on_interactiondetection_body_exited(body: Node3D) -> void:
@@ -105,5 +124,9 @@ func _on_interactiondetection_body_exited(body: Node3D) -> void:
 		interacting = null
 func interact(body: Node3D):
 	if body.has_method("interact"):
-		body.interact()
-		pause()
+		body.interact(self)
+
+
+func _on_absorption_radius_body_entered(body: Node3D) -> void:
+	if body.has_method("absorb"):
+		body.absorb(self)

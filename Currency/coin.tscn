@@ -9,7 +9,7 @@
 radius = 0.7441062
 
 [node name="Coin" type="RigidBody3D" unique_id=2143064371]
-collision_layer = 0
+collision_layer = 64
 lock_rotation = true
 contact_monitor = true
 max_contacts_reported = 10
