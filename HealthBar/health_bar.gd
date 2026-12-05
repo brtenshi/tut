@@ -30,6 +30,8 @@ func _process(_delta):
 		if not character or not camera:
 			return
 		
+		if character and "max_health" in character:
+			max_value = character.max_health
 		if character and "health" in character:
 			value = character.health
 			

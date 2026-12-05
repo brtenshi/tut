@@ -4,9 +4,18 @@ signal died
 @export var max_health = 3.0
 var health = max_health
 @export var speed = 6.0
+@export var blue_speed = 10.0
+@export var blue_health = 2.0
+@export var orange_health = 5.0
+@export var orange_speed = 6.0
 @onready var enemy_model: Node3D = %enemy_model
 @onready var target = get_node("/root/Game/main_tower")
 var dead = false
+var color = Color(0.35,0.9,0.17,1.0)
+@export var type = 0
+
+func _ready():
+	update_status(type)
 
 func _physics_process(_delta):
 	var direction = global_position.direction_to(target.global_position)
@@ -27,12 +36,12 @@ func _process(_delta):
 func get_dead():
 	return dead
 
-func take_damage(body):
-	if health == 0:
+func take_damage(body, damage):
+	if health <= 0:
 		return
-	enemy_model.hurt()
-	health -= 1
-	if health == 0:
+	enemy_model.hurt(color)
+	health -= damage
+	if health <= 0:
 		dead = true
 		set_physics_process(false)
 		gravity_scale = 1.0
@@ -43,6 +52,25 @@ func take_damage(body):
 		lock_rotation = false
 		spawn_coin()
 #		set_collision_layer_value(2, false) #different implementation of dead if I want other things to not collide with it
+
+func update_status(new_type):
+	type = new_type
+	if type == 0: #standard
+		color = Color(0.35,0.9,0.17,1.0)
+		enemy_model.change_color(0.35,0.9,0.17,1.0) #green
+		health = max_health
+	elif type == 1: #speedy
+		color = Color(0.35,0.9,0.9,1.0)
+		enemy_model.change_color(0.35,0.9,0.9,1.0) #cyan
+		max_health = 2.0
+		speed = blue_speed
+		health = max_health
+	elif type == 2: #beefy
+		color = Color(1.0,0.55,0.2,1.0)
+		enemy_model.change_color(1.0,0.55,0.2,1.0) #orange
+		max_health = orange_health
+		speed = orange_speed
+		health = max_health
 
 func spawn_coin():
 	const coin = preload("res://Currency/coin.tscn")
@@ -63,3 +91,6 @@ func _on_body_entered(body: Node) -> void:
 	if body.has_method("take_enemy_damage") and !dead:
 		body.take_enemy_damage()
 		queue_free()
+
+func change_color(r,g,b,a):
+	enemy_model.change_color(r,g,b,a)

@@ -25,8 +25,10 @@ func increase_score():
 	coin_counter.text = "Score: " + str(player_score)
 	
 func update_coins(coins):
-	coin_counter.text = "Coins: " + str(coins)
+	coin_counter.text = "Coins: " + str(int(coins))
 
+func get_round():
+	return roundnum
 
 #vfx example
 #func _on_mob_spawner_3d_mob_spawned(mob: Variant) -> void:

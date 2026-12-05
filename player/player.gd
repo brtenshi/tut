@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 @onready var game = get_node("/root/Game")
-@export var starting_coins = 50
+@export var starting_coins = 15
 @export var tower_cost = 5
 var coins = starting_coins
 var interacting: Node3D
@@ -81,6 +81,7 @@ func place_turret():
 	if placingTurret == null:
 		if coins >= tower_cost:
 			var new_turret = turret.instantiate()
+			new_turret.cost = tower_cost
 			%TurretSpawnPoint.add_child(new_turret)
 			new_turret.global_transform = %TurretSpawnPoint.global_transform
 			placingTurret = new_turret
@@ -104,6 +105,9 @@ func cancel_turret(turret):
 func grab_coin():
 	coins+=1
 
+func get_coins():
+	return coins
+
 func pause():
 	paused = true
 	%Reticle.visible = false
@@ -116,10 +120,12 @@ func unpause():
 #interacting with objects
 func _on_interactiondetection_body_entered(body: Node3D) -> void:
 	if body.has_method("enable_outline") and placingTurret == null:
+		if interacting != null:
+			interacting.disable_outline()
 		body.enable_outline()
 		interacting = body
 func _on_interactiondetection_body_exited(body: Node3D) -> void:
-	if body.has_method("disable_outline"):
+	if body.has_method("disable_outline") and body == interacting:
 		body.disable_outline()
 		interacting = null
 func interact(body: Node3D):

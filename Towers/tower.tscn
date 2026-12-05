@@ -48,8 +48,20 @@ collision_mask = 2
 transform = Transform3D(10.06, 0, 0, 0, 10.06, 0, 0, 0, 10.06, 0, 0.5070963, 0)
 shape = SubResource("SphereShape3D_wr4yg")
 
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1968053652 node_paths=PackedStringArray("character")]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture_under = SubResource("CompressedTexture2D_wvr23")
+texture_progress = ExtResource("4_wvr23")
+script = ExtResource("5_mnaic")
+character = NodePath("..")
+character_height = 1.5
+character_size = 7.0
+
 [node name="ground_tower_menu" type="Control" parent="." unique_id=1441687563]
 unique_name_in_owner = true
+z_index = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -75,24 +87,34 @@ grow_vertical = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="ground_tower_menu/MarginContainer" unique_id=714760957]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="ground_tower_menu/MarginContainer/VBoxContainer" unique_id=1699155317]
+[node name="Heal" type="Button" parent="ground_tower_menu/MarginContainer/VBoxContainer" unique_id=1699155317]
+unique_name_in_owner = true
 layout_mode = 2
+text = "Restore Durability (- coins)"
+
+[node name="UpHealth" type="Button" parent="ground_tower_menu/MarginContainer/VBoxContainer" unique_id=349805828]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Upgrade Durability (- coins)"
+
+[node name="UpDmg" type="Button" parent="ground_tower_menu/MarginContainer/VBoxContainer" unique_id=1696283699]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Upgrade Damage (- coins)"
+
+[node name="Refund" type="Button" parent="ground_tower_menu/MarginContainer/VBoxContainer" unique_id=835296071]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Refund (+ coins)"
 
 [node name="cancel" type="Button" parent="ground_tower_menu/MarginContainer/VBoxContainer" unique_id=1846679452]
 layout_mode = 2
 text = "Cancel"
 
-[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1968053652 node_paths=PackedStringArray("character")]
-visible = false
-offset_right = 40.0
-offset_bottom = 40.0
-texture_under = SubResource("CompressedTexture2D_wvr23")
-texture_progress = ExtResource("4_wvr23")
-script = ExtResource("5_mnaic")
-character = NodePath("..")
-character_height = 1.5
-character_size = 7.0
-
 [connection signal="body_entered" from="DetectionRadius" to="." method="_on_detection_radius_body_entered"]
 [connection signal="body_exited" from="DetectionRadius" to="." method="_on_detection_radius_body_exited"]
+[connection signal="pressed" from="ground_tower_menu/MarginContainer/VBoxContainer/Heal" to="ground_tower_menu" method="_on_heal_pressed"]
+[connection signal="pressed" from="ground_tower_menu/MarginContainer/VBoxContainer/UpHealth" to="ground_tower_menu" method="_on_up_health_pressed"]
+[connection signal="pressed" from="ground_tower_menu/MarginContainer/VBoxContainer/UpDmg" to="ground_tower_menu" method="_on_up_dmg_pressed"]
+[connection signal="pressed" from="ground_tower_menu/MarginContainer/VBoxContainer/Refund" to="ground_tower_menu" method="_on_refund_pressed"]
 [connection signal="pressed" from="ground_tower_menu/MarginContainer/VBoxContainer/cancel" to="ground_tower_menu" method="_on_cancel_pressed"]

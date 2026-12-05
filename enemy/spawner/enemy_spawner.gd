@@ -10,6 +10,7 @@ signal enemy_spawned(enemy)
 @export var enemy_to_spawn: PackedScene = null
 var active = false
 var roundnum = 1.0
+var round_relative = 0.0
 var pause = true
 @export var start_round = 1.0
 @export var wait_time = 1.0
@@ -35,15 +36,26 @@ func _on_timer_timeout() -> void:
 		if !pause:
 			var new_enemy = enemy_to_spawn.instantiate()
 			add_child(new_enemy)
+			#enemy type chance logic
+			if (randi() % 100 + 1) <= clamp(4 * roundnum, 1, 99): 
+				if (randi() % 2) == 0:
+					new_enemy.type = 1
+					new_enemy.update_status(1)
+				else:
+					new_enemy.type = 2
+					new_enemy.update_status(2)
 			new_enemy.global_position = marker_3d.global_position
 			enemy_spawned.emit(new_enemy)
+			
 
 
 func _on_game_new_round() -> void:
-	roundnum += 1
+	roundnum = game.get_round()
 	pause = true
-	if (fmod(roundnum, speed_increase_threshhold) == 0) and active:
-		%Timer.wait_time *= speed_increase
+	if active:
+		round_relative += 1.0
+		if (fmod(round_relative, speed_increase_threshhold) == 0):
+			%Timer.wait_time *= speed_increase
 
 func _on_game_start_round() -> void:
 	pause = false

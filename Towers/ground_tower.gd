@@ -1,15 +1,26 @@
 extends StaticBody3D
 
+@onready var player = get_node("/root/Game/Player")
 @onready var ground_tower_menu: Control = %ground_tower_menu
 @onready var model: Node3D = %Standard_tower_model
 var radius = 30.0
-var damage = 1.0
+@export var damage = 1.0
 var target = null
 var targetsList = Array([], TYPE_OBJECT, "Node", null)
 var type = null
 var active = false
-var max_health = 10.0
+@export var max_health = 30.0
 var health = max_health
+@export var heal_cost = 5
+@export var UpHealth_cost = 5
+@export var UpDmg_cost = 5
+var cost = 5
+var base_refund_price = ceil(cost/2.0)
+var refund_price = base_refund_price
+var health_up = false 
+@export var health_upgrade_factor = 2.0
+var dmg_up = false
+@export var dmg_upgrade_factor = 2.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -27,6 +38,7 @@ func _process(_delta: float) -> void:
 			shoot_bullet()
 			health -= 1
 			if health == 0:
+				player.unpause()
 				queue_free() #maybe more elaborate death later with timer and sound effect for feedback
 
 func activate():
@@ -44,7 +56,7 @@ func enemy_search():
 			if !element.get_dead(): #Shouldn't be possible to be added to targetsList without this method since has_method is checked when added
 				if target == null:
 					target = element
-				else: if global_position.distance_to(element.global_position) < global_position.distance_to(target.global_position):
+				elif global_position.distance_to(element.global_position) < global_position.distance_to(target.global_position):
 					target = element
 			else:
 				target = null
@@ -56,7 +68,7 @@ func shoot_bullet():
 	var new_bullet = BULLET_3D.instantiate()
 	%Marker3D.add_child(new_bullet)
 	#need to change to set bullet parameters based on upgrades
-	
+	new_bullet.damage = damage
 	new_bullet.global_transform = %Marker3D.global_transform
 	
 	%BulletTimer.start()
@@ -89,11 +101,45 @@ func change_color(r,g,b,a):
 	for mesh in model.get_children():
 		mesh.get_surface_override_material(0).albedo_color = Color(r, g, b, a)
 
+func update_status():
+	if health_up and dmg_up:
+		change_color(0.8,0.7,0.1,1.0)
+		refund_price = 3 * base_refund_price
+	elif health_up:
+		change_color(0.0,0.0,0.78,1.0)
+		refund_price = 2 * base_refund_price
+	elif dmg_up:
+		change_color(0.78,0.0,0.0,1.0)
+		refund_price = 2 * base_refund_price
+	else:
+		change_color(0.78,0.0,0.78,1.0)
+		refund_price = base_refund_price
 
 
 func interact(body):
 	if body.has_method("pause"):
 		body.pause()
+	ground_tower_menu.update_labels()
 	ground_tower_menu.show()
 	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
 	#spawn tower menu that can spend coins to change tower properties
+
+
+func heal():
+	health = max_health
+
+func upHealth():
+	health_up = true
+	max_health *= health_upgrade_factor
+	health = max_health
+	update_status()
+
+func upDmg():
+	dmg_up = true
+	damage *= dmg_upgrade_factor
+	health = max_health
+	update_status()
+
+func refund():
+	player.coins += refund_price
+	queue_free()

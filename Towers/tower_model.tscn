@@ -2,11 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://b0u7avq5lwmwh" path="res://Towers/Standard_tower.glb" id="1_2pja7"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l2ry0"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d7fb5"]
 resource_local_to_scene = true
 transparency = 1
 albedo_color = Color(0.76862746, 0, 0.76862746, 1)
-metallic = 0.2
+metallic = 0.5
 roughness = 0.65
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_351d3"]
@@ -52,7 +52,7 @@ _surfaces = [{
 
 [node name="Cylinder" parent="." index="0" unique_id=134545733]
 transform = Transform3D(6.0635955e-16, 2.477174e-08, -0.3173491, 0.31735185, -2.477174e-08, 0, -1.3871889e-08, -0.56671137, -1.387177e-08, 0, 0, -0.2)
-surface_material_override/0 = SubResource("StandardMaterial3D_l2ry0")
+surface_material_override/0 = SubResource("StandardMaterial3D_d7fb5")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cylinder" index="0" unique_id=2021599809]
 visible = false
@@ -60,7 +60,7 @@ mesh = SubResource("ArrayMesh_351d3")
 
 [node name="Torus" parent="." index="1" unique_id=30249082]
 transform = Transform3D(0.37765643, 0, 0, 0, -4.276573e-08, -0.380807, 0, 0.9783659, -1.6645604e-08, 0, 0, -0.8)
-surface_material_override/0 = SubResource("StandardMaterial3D_l2ry0")
+surface_material_override/0 = SubResource("StandardMaterial3D_d7fb5")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Torus" index="0" unique_id=1223391227]
 transform = Transform3D(0.93, 0, 0, 0, 0.93, 0, 0, 0, 0.93, 0, 0, 0)
@@ -69,7 +69,7 @@ mesh = SubResource("ArrayMesh_rosou")
 
 [node name="Icosphere_001" parent="." index="2" unique_id=828049923]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
-surface_material_override/0 = SubResource("StandardMaterial3D_l2ry0")
+surface_material_override/0 = SubResource("StandardMaterial3D_d7fb5")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Icosphere_001" index="0" unique_id=2073713672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03476399, 0, 0)
