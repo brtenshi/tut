@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cd1jaii2e7wq2" path="res://Towers/ground_tower.gd" id="1_km4ea"]
 [ext_resource type="PackedScene" uid="uid://4o3uq7bam7nb" path="res://Towers/tower_model.tscn" id="2_8ro8a"]
+[ext_resource type="PackedScene" uid="uid://deg1p48x21t7n" path="res://Towers/ring_model.tscn" id="3_mnaic"]
 [ext_resource type="Script" uid="uid://db2mydxdc0cqu" path="res://Towers/ground_tower_menu.gd" id="3_pajr1"]
 [ext_resource type="Texture2D" uid="uid://dj8mtdnue0l6j" path="res://HealthBar/tower_health.png" id="4_wvr23"]
 [ext_resource type="Script" uid="uid://cqwytenc8o1ng" path="res://HealthBar/health_bar.gd" id="5_mnaic"]
@@ -16,6 +17,10 @@ radius = 2.0
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wvr23"]
 load_path = "res://.godot/imported/under_health.png-f7a04d5e24961dc7ed9821c92cca01c0.ctex"
 
+[sub_resource type="LabelSettings" id="LabelSettings_wr4yg"]
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
 [node name="GroundTower" type="StaticBody3D" unique_id=2058698076]
 collision_layer = 16
 collision_mask = 29
@@ -23,10 +28,10 @@ script = ExtResource("1_km4ea")
 
 [node name="Standard_tower_model" parent="." unique_id=1789093904 instance=ExtResource("2_8ro8a")]
 unique_name_in_owner = true
-transform = Transform3D(0.5038991, 0.0067539066, -0.0074861976, -0.006392538, 0.50339395, 0.023867637, 0.007797046, -0.0237679, 0.5033788, -0.0029368014, 0.4463191, 0.24127145)
+transform = Transform3D(0.5038991, 0.0067539066, -0.0074861976, -0.006392538, 0.50339395, 0.023867637, 0.007797046, -0.0237679, 0.5033788, -0.0029368014, 0.046319097, 0.24127145)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1825056113]
-transform = Transform3D(2.029594, 0.0272032, -0.030152768, -0.031404756, 0.09573174, -2.0274987, -0.025747715, 2.0275593, 0.09613343, -0.0022170092, 0.4999677, 0.23873843)
+transform = Transform3D(2.029594, 0.0272032, -0.030152768, -0.031404756, 0.09573174, -2.0274987, -0.025747715, 2.0275593, 0.09613343, -0.0022170092, -3.2305717e-05, 0.33873844)
 shape = SubResource("CapsuleShape3D_wr4yg")
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=1023134432]
@@ -47,6 +52,11 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionRadius" unique_id=1420929427]
 transform = Transform3D(10.06, 0, 0, 0, 10.06, 0, 0, 0, 10.06, 0, 0.5070963, 0)
 shape = SubResource("SphereShape3D_wr4yg")
+
+[node name="ring_model" parent="DetectionRadius/CollisionShape3D" unique_id=1760831690 instance=ExtResource("3_mnaic")]
+unique_name_in_owner = true
+transform = Transform3D(7.2666907, 0, 0, 0, 7.2666907, 0, 0, 0, 7.2666907, -0.07284452, 0, -0.060180664)
+top_level = true
 
 [node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1968053652 node_paths=PackedStringArray("character")]
 visible = false
@@ -86,6 +96,11 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ground_tower_menu/MarginContainer" unique_id=714760957]
 layout_mode = 2
+
+[node name="Label" type="Label" parent="ground_tower_menu/MarginContainer/VBoxContainer" unique_id=2033225748]
+layout_mode = 2
+text = "All upgrades restore durability"
+label_settings = SubResource("LabelSettings_wr4yg")
 
 [node name="Heal" type="Button" parent="ground_tower_menu/MarginContainer/VBoxContainer" unique_id=1699155317]
 unique_name_in_owner = true

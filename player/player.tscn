@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://do8a58e435une"]
 
-[ext_resource type="PackedScene" uid="uid://b8wg04turco6t" path="res://player/simple_gun/gun_model.glb" id="1_oul6g"]
 [ext_resource type="Script" uid="uid://h7vbam6qxj0x" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="PackedScene" uid="uid://c3sug8v6qwcbh" path="res://player/stick/stick_model.tscn" id="2_qjkh3"]
 [ext_resource type="Texture2D" uid="uid://cm6xf4lfge4rj" path="res://player/reticle.png" id="3_g1dw6"]
 [ext_resource type="AudioStream" uid="uid://cuo5a4svwlmh5" path="res://player/gun_shoot.wav" id="4_yw30f"]
 
@@ -22,7 +22,6 @@ radius = 0.61941445
 collision_layer = 4
 collision_mask = 59
 script = ExtResource("1_rkbax")
-starting_coins = 15
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=370930196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -30,11 +29,11 @@ shape = SubResource("CapsuleShape3D_wr4yg")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1035751357]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4670475, -0.21845293)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4670475, -0.21850586)
 
-[node name="gun_model" parent="Camera3D" unique_id=1782559003 instance=ExtResource("1_oul6g")]
+[node name="stick_model" parent="Camera3D" unique_id=812061633 instance=ExtResource("2_qjkh3")]
 unique_name_in_owner = true
-transform = Transform3D(-0.2749009, 0, 0.0073834322, 0, 0.275, 0, -0.0073834322, 0, -0.2749009, 0.47316152, -0.22326005, -0.4441617)
+transform = Transform3D(0.595, 0, 0, 0, 0.595, 0, 0, 0, 0.595, 0.5717981, -0.38945413, -0.5666879)
 
 [node name="Marker3D" type="Marker3D" parent="Camera3D" unique_id=859901469]
 unique_name_in_owner = true
@@ -42,7 +41,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45225734, -0.22633421, -2.8
 
 [node name="TurretSpawnPoint" type="Marker3D" parent="Camera3D" unique_id=362318567]
 unique_name_in_owner = true
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.5, -0.5, -5)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.5, -0.13697398, -9.731887)
 
 [node name="Interactiondetection" type="Area3D" parent="Camera3D" unique_id=132946398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1119187, 0.21845293)
@@ -83,6 +82,10 @@ expand_mode = 1
 [node name="BulletTimer" type="Timer" parent="." unique_id=1919354008]
 unique_name_in_owner = true
 wait_time = 0.6
+one_shot = true
+
+[node name="airdashTimer" type="Timer" parent="." unique_id=404054440]
+unique_name_in_owner = true
 one_shot = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=521181906]

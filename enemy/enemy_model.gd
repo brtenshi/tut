@@ -17,9 +17,7 @@ func hurt(color):
 	#)
 
 func change_color(r,g,b,a):
-	print(%Body.get_surface_override_material(0).albedo_color)
 	%Body.get_surface_override_material(0).albedo_color = Color(r, g, b, a)
-	print(%Body.get_surface_override_material(0).albedo_color)
 	#for mesh in get_children():
 		#if mesh != %EyeR and mesh != %EyeL and mesh != %AnimationPlayer and mesh != %AnimationTree:
 			#mesh.get_surface_override_material(0).albedo_color = Color(r, g, b, a)

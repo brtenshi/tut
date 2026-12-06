@@ -16,6 +16,7 @@ max_contacts_reported = 10
 script = ExtResource("1_wwydd")
 
 [node name="coin_model" parent="." unique_id=334007200 instance=ExtResource("1_w4hjc")]
+unique_name_in_owner = true
 transform = Transform3D(0.29217148, 0, 0, 0, 0.29217148, 0, 0, 0, 0.29217148, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2117749942]
@@ -29,5 +30,18 @@ collision_mask = 4
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=169278158]
 shape = SubResource("SphereShape3D_nm8t1")
 
+[node name="despawnTimer" type="Timer" parent="." unique_id=1900777889]
+unique_name_in_owner = true
+wait_time = 20.0
+one_shot = true
+autostart = true
+
+[node name="blinkTimer" type="Timer" parent="." unique_id=146113012]
+unique_name_in_owner = true
+wait_time = 5.0
+autostart = true
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="timeout" from="despawnTimer" to="." method="_on_despawn_timer_timeout"]
+[connection signal="timeout" from="blinkTimer" to="." method="_on_blink_timer_timeout"]

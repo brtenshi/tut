@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://8wtphhiexx33"]
 
 [ext_resource type="PackedScene" uid="uid://dug3pljdnt3nu" path="res://Currency/coin_model.glb" id="1_eaiwt"]
+[ext_resource type="Script" uid="uid://bqth0gf0u8j6g" path="res://Currency/coin_model.gd" id="2_hdfnj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rj3fo"]
 albedo_color = Color(0.9438138, 0.9035085, 0.3754137, 1)
@@ -20,6 +21,34 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_imgok"]
+resource_name = "despawn"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
 }
 
 [sub_resource type="Animation" id="Animation_hdfnj"]
@@ -42,14 +71,43 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_imgok"]
 _data = {
 &"RESET": SubResource("Animation_owxeu"),
+&"despawn": SubResource("Animation_imgok"),
 &"idle": SubResource("Animation_hdfnj")
 }
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_08f66"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_lfa2q"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qrok5"]
+animation = &"despawn"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_wr4yg"]
+graph_offset = Vector2(-726.9955, -27.247269)
+nodes/output/position = Vector2(460, 60)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_08f66")
+nodes/Idle/position = Vector2(-45.029057, 39.712997)
+nodes/OneShot/node = SubResource("AnimationNodeOneShot_lfa2q")
+nodes/OneShot/position = Vector2(240, 60)
+nodes/pop/node = SubResource("AnimationNodeAnimation_qrok5")
+nodes/pop/position = Vector2(-155.09503, 228.528)
+node_connections = [&"output", 0, &"OneShot", &"OneShot", 0, &"Idle", &"OneShot", 1, &"pop"]
+
 [node name="coin_model" unique_id=334007200 instance=ExtResource("1_eaiwt")]
+script = ExtResource("2_hdfnj")
 
 [node name="Cylinder_001" parent="." index="1" unique_id=595642915]
 surface_material_override/0 = SubResource("StandardMaterial3D_rj3fo")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2" unique_id=83266780]
+unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_imgok")
 autoplay = &"idle"
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="3" unique_id=294314201]
+tree_root = SubResource("AnimationNodeBlendTree_wr4yg")
+anim_player = NodePath("../AnimationPlayer")
+parameters/OneShot/active = false
+parameters/OneShot/internal_active = false
+parameters/OneShot/request = 0

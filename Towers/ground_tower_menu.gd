@@ -16,13 +16,13 @@ func update_labels():
 	if tower.health == tower.max_health:
 		%Heal.text = "Durability at max"
 	else:
-		%Heal.text = "Restore Durability (-" + str(tower.heal_cost) + " coins)"
+		%Heal.text = "Restore Durability (-" + str(int(tower.heal_cost)) + " coins)"
 	if tower.health_up == false:
-		%UpHealth.text = "Upgrade Durability (-" + str(tower.UpHealth_cost) + " coins)"
+		%UpHealth.text = "Upgrade Durability (-" + str(int(tower.UpHealth_cost)) + " coins)"
 	else:
 		%UpHealth.text = "Upgraded Health"
 	if tower.dmg_up == false:
-		%UpDmg.text = "Upgrade Damage (-" + str(tower.UpDmg_cost) + " coins)"
+		%UpDmg.text = "Upgrade Damage (-" + str(int(tower.UpDmg_cost)) + " coins)"
 	else:
 		%UpDmg.text = "Upgraded Damage"
 	%Refund.text = "Refund (+" + str(int(tower.refund_price)) + " coins)"

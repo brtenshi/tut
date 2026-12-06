@@ -3,10 +3,16 @@ extends CharacterBody3D
 @onready var game = get_node("/root/Game")
 @export var starting_coins = 15
 @export var tower_cost = 5
+@export var melee_dmg = 1.0
+@export var airdash_speed = 20
 var coins = starting_coins
 var interacting: Node3D
 var paused = false
 var placingTurret = null
+var can_airdash = false
+var airdashing = false
+var airdash_vector = transform.basis * Vector3(0, 0, -airdash_speed)
+var airdash_direction = transform.basis
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -29,40 +35,60 @@ func _unhandled_input(event):
 
 func _physics_process(delta):
 	game.update_coins(coins)
+	if is_on_floor():
+		airdashing = false
+		
 	const SPEED = 11.0
 	
-	if is_on_floor():
-		var input_direction_2D = Input.get_vector(
-			"move_left", "move_right", "move_forward", "move_back"
-		)
-		if paused:
-			input_direction_2D = Vector2(0,0)
-		var input_direction_3D = Vector3(
-			input_direction_2D.x, 0.0, input_direction_2D.y
-		)
-		var direction = transform.basis * input_direction_3D
-	
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
+	#if is_on_floor(): #for disabling aerial movement for jump commitment
+	var input_direction_2D = Input.get_vector(
+		"move_left", "move_right", "move_forward", "move_back"
+	)
+	if paused:
+		input_direction_2D = Vector2(0,0)
+	var input_direction_3D = Vector3(
+		input_direction_2D.x, 0.0, input_direction_2D.y
+	)
+	var direction = transform.basis * input_direction_3D
+	#for jump commitment, indent above
+
+	velocity.x = direction.x * SPEED
+	velocity.z = direction.z * SPEED
 	
 	velocity.y -= 20.0 * delta
 	
 	if !paused:
 		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = 10.0
-		elif Input.is_action_just_released("jump") and velocity.y > 0.0:
+			can_airdash = true
+		elif Input.is_action_just_released("jump") and velocity.y > 0.0 and !airdashing:
 			velocity.y -= 3.0
+		if Input.is_action_just_pressed("jump") and !is_on_floor() and can_airdash:
+			airdash()
+			can_airdash = false
+			airdashing = true
+			%airdashTimer.start()
+		if airdashing:
+			airdash_vector = airdash_direction * Vector3(0, 0, -airdash_speed * (%airdashTimer.time_left/%airdashTimer.wait_time))
+			velocity.x = airdash_vector.x 
+			velocity.z = airdash_vector.z 
+
 	
 	move_and_slide()
 	
 	if !paused:
 		if Input.is_action_pressed("shoot") and %BulletTimer.is_stopped() and placingTurret == null:
-			shoot_bullet()
+			#shoot_bullet()
+			%stick_model.hit(melee_dmg)
 		if Input.is_action_just_pressed("place_turret"):
 			if placingTurret == null:
 				place_turret()
 			else:
 				set_turret(placingTurret)
+				%stick_model.swing()
+		if Input.is_action_just_pressed("cancel"):
+			if placingTurret != null:
+				cancel_turret(placingTurret)
 		if Input.is_action_just_pressed("Interact") and interacting != null:
 			interact(interacting)
 
@@ -100,6 +126,13 @@ func set_turret(turret):
 
 func cancel_turret(turret):
 	turret.queue_free()
+
+
+func airdash():
+	airdash_vector = transform.basis * Vector3(0, 0, -airdash_speed)
+	airdash_direction = transform.basis
+	velocity.x += airdash_vector.x 
+	velocity.z += airdash_vector.z 
 
 
 func grab_coin():

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dck77v48xmsex" path="res://level/checkboard.png" id="1_e2o6t"]
 [ext_resource type="Material" uid="uid://cw3bxt8y0ecqi" path="res://bridge.tres" id="1_feb5d"]
 [ext_resource type="Script" uid="uid://bgy4n4vjs2hba" path="res://game.gd" id="1_ryrav"]
+[ext_resource type="PackedScene" uid="uid://omhbxdops560" path="res://Currency/coin.tscn" id="7_eow3j"]
 [ext_resource type="PackedScene" uid="uid://icjrhyhiqug2" path="res://Towers/main_tower.tscn" id="9_vef74"]
 [ext_resource type="PackedScene" uid="uid://nig3tvxblt2q" path="res://enemy/spawner/enemy_spawner.tscn" id="10_hve3p"]
 
@@ -230,6 +231,9 @@ wait_time = 2.0
 transform = Transform3D(0.70710677, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.70710677, -50.448097, 11.250372, 40.450565)
 start_round = 20.0
 wait_time = 2.0
+
+[node name="Coin" parent="." unique_id=2143064371 instance=ExtResource("7_eow3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 24)
 
 [connection signal="body_entered" from="killplane" to="." method="_on_killplane_body_entered"]
 [connection signal="timeout" from="round_timer" to="." method="_on_timer_timeout"]

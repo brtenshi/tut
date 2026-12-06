@@ -9,7 +9,7 @@ var target = null
 var targetsList = Array([], TYPE_OBJECT, "Node", null)
 var type = null
 var active = false
-@export var max_health = 30.0
+@export var max_health = 25.0
 var health = max_health
 @export var heal_cost = 5
 @export var UpHealth_cost = 5
@@ -32,6 +32,8 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	enemy_search()
+	if !active:
+		%ring_model.global_position = global_position
 	if target != null:
 		look_at(target.global_position)
 		if %BulletTimer.is_stopped():
@@ -46,6 +48,7 @@ func activate():
 	change_color(0.78,0.0,0.78,1.0)
 	for mesh in model.get_children():
 		mesh.get_surface_override_material(0).transparency = 0
+	%ring_model.visible = false
 	disable_outline()
 
 
@@ -105,12 +108,17 @@ func update_status():
 	if health_up and dmg_up:
 		change_color(0.8,0.7,0.1,1.0)
 		refund_price = 3 * base_refund_price
+		#heal_cost
 	elif health_up:
 		change_color(0.0,0.0,0.78,1.0)
 		refund_price = 2 * base_refund_price
+		heal_cost = ceil(heal_cost * 1.5)
+		UpDmg_cost = ceil(UpDmg_cost * 1.5)
 	elif dmg_up:
 		change_color(0.78,0.0,0.0,1.0)
 		refund_price = 2 * base_refund_price
+		heal_cost = ceil(heal_cost * 1.5)
+		UpHealth_cost = ceil(UpHealth_cost * 1.5)
 	else:
 		change_color(0.78,0.0,0.78,1.0)
 		refund_price = base_refund_price
