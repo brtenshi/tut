@@ -89,8 +89,24 @@ func _physics_process(delta):
 		if Input.is_action_just_pressed("cancel"):
 			if placingTurret != null:
 				cancel_turret(placingTurret)
+			if interacting != null and interacting.has_method("cancel"):
+				interacting.cancel()
+				print(interacting)
+				print("^ cancel from player")
 		if Input.is_action_just_pressed("Interact") and interacting != null:
 			interact(interacting)
+	else:
+		if Input.is_action_just_pressed("cancel"):
+			if placingTurret != null:
+				cancel_turret(placingTurret)
+			if interacting != null and interacting.has_method("cancel"):
+				interacting.cancel()
+				print(interacting)
+				print("^ cancel from player")
+			elif interacting == null:
+				Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+				paused = false
+			print(interacting)
 
 
 #input functions

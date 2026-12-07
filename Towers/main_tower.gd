@@ -38,6 +38,8 @@ func interact(body):
 	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
 	
 
+func cancel():
+	%main_tower_menu.cancel()
 
 #func _on_mouse_entered() -> void:
 	#enable_outline()

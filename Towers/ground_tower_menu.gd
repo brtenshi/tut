@@ -7,6 +7,12 @@ extends Control
 func _ready():
 	update_labels()
 
+
+func cancel():
+	player.unpause()
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	self.hide()
+	
 func _on_cancel_pressed() -> void:
 	player.unpause()
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)

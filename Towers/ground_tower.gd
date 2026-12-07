@@ -43,6 +43,7 @@ func _process(_delta: float) -> void:
 			if health == 0: #death
 				if interacting:
 					player.unpause()
+					%ground_tower_menu.cancel()
 					Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 				%despawn.play()
 				%death_timer.start()
@@ -160,6 +161,8 @@ func refund():
 	player.coins += refund_price
 	queue_free()
 
+func cancel():
+	%ground_tower_menu.cancel()
 
 func _on_death_timer_timeout() -> void:
 	queue_free()
