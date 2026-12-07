@@ -11,6 +11,7 @@ func _ready():
 	main_tower_menu.hide()
 
 func take_enemy_damage():
+	%AudioStreamPlayer3D.play()
 	if health == 0:
 		return
 		

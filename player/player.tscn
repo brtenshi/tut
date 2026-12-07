@@ -4,6 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://c3sug8v6qwcbh" path="res://player/stick/stick_model.tscn" id="2_qjkh3"]
 [ext_resource type="Texture2D" uid="uid://cm6xf4lfge4rj" path="res://player/reticle.png" id="3_g1dw6"]
 [ext_resource type="AudioStream" uid="uid://cuo5a4svwlmh5" path="res://player/gun_shoot.wav" id="4_yw30f"]
+[ext_resource type="AudioStream" uid="uid://4ce2kcsv6734" path="res://sound/coin_collect.wav" id="5_qjkh3"]
+[ext_resource type="AudioStream" uid="uid://cr7hlmybtqwvl" path="res://sound/deny.mp3" id="6_g6k8r"]
+[ext_resource type="AudioStream" uid="uid://dqq7l0obfneh0" path="res://sound/dash.wav" id="7_rgyib"]
+[ext_resource type="AudioStream" uid="uid://dnfei4n0wlegp" path="res://sound/swing.wav" id="8_hg6s5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wr4yg"]
 
@@ -76,12 +80,13 @@ offset_right = 32.0
 offset_bottom = 32.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_g1dw6")
 expand_mode = 1
 
 [node name="BulletTimer" type="Timer" parent="." unique_id=1919354008]
 unique_name_in_owner = true
-wait_time = 0.6
+wait_time = 0.75
 one_shot = true
 
 [node name="airdashTimer" type="Timer" parent="." unique_id=404054440]
@@ -99,6 +104,29 @@ collision_mask = 64
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Absorption_radius" unique_id=2106812755]
 transform = Transform3D(8.435, 0, 0, 0, 8.435, 0, 0, 0, 8.435, 0, 0, 0)
 shape = SubResource("SphereShape3D_wr4yg")
+
+[node name="sfx" type="Node3D" parent="." unique_id=1963543124]
+
+[node name="collect_sound" type="AudioStreamPlayer3D" parent="sfx" unique_id=162170705]
+unique_name_in_owner = true
+stream = ExtResource("5_qjkh3")
+volume_db = -17.0
+max_polyphony = 10
+
+[node name="deny" type="AudioStreamPlayer" parent="sfx" unique_id=69787950]
+unique_name_in_owner = true
+stream = ExtResource("6_g6k8r")
+volume_db = -20.0
+
+[node name="airdash" type="AudioStreamPlayer" parent="sfx" unique_id=1243062604]
+unique_name_in_owner = true
+stream = ExtResource("7_rgyib")
+volume_db = -5.0
+
+[node name="swing" type="AudioStreamPlayer" parent="sfx" unique_id=1647051564]
+unique_name_in_owner = true
+stream = ExtResource("8_hg6s5")
+volume_db = -5.0
 
 [connection signal="body_entered" from="Camera3D/Interactiondetection" to="." method="_on_interactiondetection_body_entered"]
 [connection signal="body_entered" from="Camera3D/Interactiondetection" to="Camera3D/Interactiondetection" method="_on_body_entered"]

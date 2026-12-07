@@ -6,6 +6,11 @@
 [ext_resource type="Script" uid="uid://db2mydxdc0cqu" path="res://Towers/ground_tower_menu.gd" id="3_pajr1"]
 [ext_resource type="Texture2D" uid="uid://dj8mtdnue0l6j" path="res://HealthBar/tower_health.png" id="4_wvr23"]
 [ext_resource type="Script" uid="uid://cqwytenc8o1ng" path="res://HealthBar/health_bar.gd" id="5_mnaic"]
+[ext_resource type="AudioStream" uid="uid://cr7hlmybtqwvl" path="res://sound/deny.mp3" id="7_jv31o"]
+[ext_resource type="AudioStream" uid="uid://b05fpxbqk6wof" path="res://sound/snap.wav" id="8_5dr1v"]
+[ext_resource type="AudioStream" uid="uid://86rmjbg2vgkh" path="res://sound/pop.mp3" id="9_u8fxn"]
+[ext_resource type="AudioStream" uid="uid://djnf62ht2kh3h" path="res://sound/ground_tower_despawn.wav" id="10_46y7w"]
+[ext_resource type="AudioStream" uid="uid://c3bdmi80bbxc1" path="res://sound/gold_tower_sparkle.wav" id="11_cm5gv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wr4yg"]
 radius = 0.3
@@ -36,12 +41,15 @@ shape = SubResource("CapsuleShape3D_wr4yg")
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=1023134432]
 unique_name_in_owner = true
-transform = Transform3D(1, 7.642743e-15, 0, -7.642742e-15, 1, 0, 0, 0, 1, -0.0025770012, 0.44413137, -0.48000985)
+transform = Transform3D(1, 7.642743e-15, 0, -7.642742e-15, 1, 0, 0, 0, 1, -0.0025770012, 0.009921163, -0.48000985)
 
 [node name="BulletTimer" type="Timer" parent="." unique_id=1213532197]
 unique_name_in_owner = true
 wait_time = 1.2999999999999998
 one_shot = true
+
+[node name="death_timer" type="Timer" parent="." unique_id=749929159]
+unique_name_in_owner = true
 
 [node name="DetectionRadius" type="Area3D" parent="." unique_id=400908749]
 unique_name_in_owner = true
@@ -59,6 +67,7 @@ transform = Transform3D(7.2666907, 0, 0, 0, 7.2666907, 0, 0, 0, 7.2666907, -0.07
 top_level = true
 
 [node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1968053652 node_paths=PackedStringArray("character")]
+unique_name_in_owner = true
 visible = false
 offset_right = 40.0
 offset_bottom = 40.0
@@ -126,6 +135,35 @@ text = "Refund (+ coins)"
 layout_mode = 2
 text = "Cancel"
 
+[node name="sfx" type="Node3D" parent="." unique_id=232021471]
+
+[node name="deny" type="AudioStreamPlayer" parent="sfx" unique_id=1534706850]
+unique_name_in_owner = true
+stream = ExtResource("7_jv31o")
+volume_db = -20.0
+
+[node name="snap" type="AudioStreamPlayer" parent="sfx" unique_id=234630960]
+unique_name_in_owner = true
+stream = ExtResource("8_5dr1v")
+volume_db = -15.0
+
+[node name="shoot" type="AudioStreamPlayer3D" parent="sfx" unique_id=1658261418]
+unique_name_in_owner = true
+stream = ExtResource("9_u8fxn")
+volume_db = -15.0
+
+[node name="despawn" type="AudioStreamPlayer3D" parent="sfx" unique_id=669218994]
+unique_name_in_owner = true
+stream = ExtResource("10_46y7w")
+volume_db = -5.0
+
+[node name="Golden" type="AudioStreamPlayer3D" parent="sfx" unique_id=644057272]
+unique_name_in_owner = true
+stream = ExtResource("11_cm5gv")
+volume_db = -10.0
+unit_size = 50.0
+
+[connection signal="timeout" from="death_timer" to="." method="_on_death_timer_timeout"]
 [connection signal="body_entered" from="DetectionRadius" to="." method="_on_detection_radius_body_entered"]
 [connection signal="body_exited" from="DetectionRadius" to="." method="_on_detection_radius_body_exited"]
 [connection signal="pressed" from="ground_tower_menu/MarginContainer/VBoxContainer/Heal" to="ground_tower_menu" method="_on_heal_pressed"]

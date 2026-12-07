@@ -18,7 +18,7 @@ func _process(_delta):
 	if round_running:
 		round_timer_label.text = "Round Time: " + str(snappedi(round_timer.time_left, 1))
 	else:
-		round_timer_label.text = ""
+		round_timer_label.text = "Next Round Time: " + str(snappedi(round_timer.wait_time, 1)) + " seconds"
 
 func increase_score():
 	player_score+=1
@@ -54,6 +54,7 @@ func _on_timer_timeout() -> void:
 	roundnum += 1
 	label.text = "Round: " + str(roundnum)
 	new_round.emit()
+	%round_timer.wait_time += 1.0#round timer scaling, could export
 	round_running = false
 	
 func start_round():

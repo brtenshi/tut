@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://8wtphhiexx33" path="res://Currency/coin_model.tscn" id="1_w4hjc"]
 [ext_resource type="Script" uid="uid://dhctfsuam0lwu" path="res://Currency/coin.gd" id="1_wwydd"]
+[ext_resource type="AudioStream" uid="uid://ct5iiw5byp4f7" path="res://sound/coin_suck.wav" id="3_wys7i"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wr4yg"]
 
@@ -40,6 +41,14 @@ autostart = true
 unique_name_in_owner = true
 wait_time = 5.0
 autostart = true
+
+[node name="sfx" type="Node3D" parent="." unique_id=110909150]
+
+[node name="suck_sound" type="AudioStreamPlayer3D" parent="sfx" unique_id=1321280933]
+unique_name_in_owner = true
+stream = ExtResource("3_wys7i")
+volume_db = -25.0
+max_polyphony = 5
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

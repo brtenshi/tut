@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dp7sxe5xl5shk"]
 
-[ext_resource type="Texture2D" uid="uid://dck77v48xmsex" path="res://level/checkboard.png" id="1_cig4d"]
+[ext_resource type="Texture2D" uid="uid://dck77v48xmsex" path="res://checkboard.png" id="1_cig4d"]
 [ext_resource type="PackedScene" uid="uid://do8a58e435une" path="res://player/player.tscn" id="2_bc4qa"]
 
 [sub_resource type="Environment" id="Environment_pev5d"]

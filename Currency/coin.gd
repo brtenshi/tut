@@ -19,6 +19,8 @@ func _physics_process(_delta):
 
 func absorb(body):
 	target = body
+	%suck_sound.volume_db = randf() * 4 - 27
+	%suck_sound.play()
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 		if body.has_method("grab_coin"):
@@ -33,7 +35,5 @@ func _on_despawn_timer_timeout() -> void:
 
 
 func _on_blink_timer_timeout() -> void:
-	print("blink")
-	print(%blinkTimer.wait_time)
 	%blinkTimer.wait_time = clampf(%blinkTimer.wait_time * 0.5, 0.3, 40)
 	%coin_model.blink()

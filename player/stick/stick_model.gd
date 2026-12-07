@@ -13,6 +13,9 @@ func swing():
 func hit(melee_dmg):
 	dmg = melee_dmg
 	animation_player.play("hit")
+	%swing.volume_db = randf() * 4 - 20
+	%swing.pitch_scale = randf() * 0.3 - 0.15 + 1
+	%swing.play()
 
 func _on_stick_hitbox_body_entered(body: Node3D) -> void:
 	if body.has_method("take_damage") and body.has_method("get_dead"):

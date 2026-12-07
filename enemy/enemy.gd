@@ -23,6 +23,8 @@ func _physics_process(_delta):
 	linear_velocity = direction * speed
 	enemy_model.rotation.y = Vector3.FORWARD.signed_angle_to(direction, Vector3.UP)
 	#self.rotation.y = Vector3.FORWARD.signed_angle_to(direction, Vector3.UP)  
+	#if !is_on_floor():
+		#linear_velocity.y -= 10
 
 func _process(_delta):
 		if dead and (%Timer.time_left <= (2 * %Timer.wait_time/3)):
@@ -41,7 +43,7 @@ func take_damage(body, damage):
 		return
 	enemy_model.hurt(color)
 	health -= damage
-	if health <= 0:
+	if health <= 0: #death
 		dead = true
 		set_physics_process(false)
 		gravity_scale = 1.0
@@ -51,6 +53,12 @@ func take_damage(body, damage):
 		%Timer.start()
 		lock_rotation = false
 		spawn_coin()
+		if randf() * 2 <= 1.0:
+			%death_1.volume_db = randf() * 4 - 20
+			%death_1.play()
+		else:
+			%death_3.volume_db = randf() * 4 - 20
+			%death_3.play()
 #		set_collision_layer_value(2, false) #different implementation of dead if I want other things to not collide with it
 
 func update_status(new_type):

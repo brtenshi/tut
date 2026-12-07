@@ -3,6 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://cwl872hdk0qd" path="res://enemy/enemy_model.tscn" id="1_2mvqj"]
 [ext_resource type="Script" uid="uid://bls8t8s58pl5h" path="res://enemy/enemy.gd" id="1_ofsxj"]
 [ext_resource type="PackedScene" uid="uid://drh3g4j4bjxgm" path="res://HealthBar/health_bar.tscn" id="3_ppra6"]
+[ext_resource type="AudioStream" uid="uid://s5ukoa4b336u" path="res://sound/enemy_death_1.wav" id="4_pmsee"]
+[ext_resource type="AudioStream" uid="uid://c7c68wtxb0jb8" path="res://sound/enemy_death_3.wav" id="5_1wwld"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y5vj3"]
+resource_local_to_scene = true
+metallic = 0.15
+metallic_specular = 0.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_t1li7"]
 
@@ -10,6 +17,7 @@
 top_level = true
 collision_layer = 2
 collision_mask = 11
+gravity_scale = 3.0
 lock_rotation = true
 contact_monitor = true
 max_contacts_reported = 10
@@ -19,6 +27,27 @@ script = ExtResource("1_ofsxj")
 [node name="enemy_model" parent="." unique_id=494116373 instance=ExtResource("1_2mvqj")]
 unique_name_in_owner = true
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -8.905182e-18, 0.20134544, 1.0186341e-10)
+
+[node name="Body" parent="enemy_model" index="0" unique_id=595052436]
+surface_material_override/0 = SubResource("StandardMaterial3D_y5vj3")
+
+[node name="LegFR" parent="enemy_model" index="1" unique_id=1932942100]
+surface_material_override/0 = SubResource("StandardMaterial3D_y5vj3")
+
+[node name="LegMR" parent="enemy_model" index="2" unique_id=2054289362]
+surface_material_override/0 = SubResource("StandardMaterial3D_y5vj3")
+
+[node name="LefBR" parent="enemy_model" index="3" unique_id=1829988791]
+surface_material_override/0 = SubResource("StandardMaterial3D_y5vj3")
+
+[node name="LefBL" parent="enemy_model" index="4" unique_id=1075814293]
+surface_material_override/0 = SubResource("StandardMaterial3D_y5vj3")
+
+[node name="LegML" parent="enemy_model" index="5" unique_id=1566995521]
+surface_material_override/0 = SubResource("StandardMaterial3D_y5vj3")
+
+[node name="LegFL" parent="enemy_model" index="6" unique_id=56339478]
+surface_material_override/0 = SubResource("StandardMaterial3D_y5vj3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1158393075]
 transform = Transform3D(-1.36, 0, -1.18894974e-07, 0, 1.36, 0, 1.18894974e-07, 0, -1.36, 0.0023928555, 0.67961437, -0.00048694023)
@@ -35,6 +64,16 @@ visible = false
 character = NodePath("..")
 character_height = 1.0
 character_size = 8.0
+
+[node name="sfx" type="Node3D" parent="." unique_id=240964528]
+
+[node name="death_1" type="AudioStreamPlayer3D" parent="sfx" unique_id=1466395540]
+unique_name_in_owner = true
+stream = ExtResource("4_pmsee")
+
+[node name="death_3" type="AudioStreamPlayer3D" parent="sfx" unique_id=130583398]
+unique_name_in_owner = true
+stream = ExtResource("5_1wwld")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

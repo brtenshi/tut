@@ -80,6 +80,7 @@ func _physics_process(delta):
 		if Input.is_action_pressed("shoot") and %BulletTimer.is_stopped() and placingTurret == null:
 			#shoot_bullet()
 			%stick_model.hit(melee_dmg)
+			%BulletTimer.start()
 		if Input.is_action_just_pressed("place_turret"):
 			if placingTurret == null:
 				place_turret()
@@ -114,6 +115,8 @@ func place_turret():
 			if new_turret.has_method("change_color"):
 				new_turret.disable_outline()
 				new_turret.change_color(0.78,0.78,0.78,0.4)
+		else:
+			%deny.play()
 
 func set_turret(turret):
 	#conditions for if turret can spawn (probably add an area to groundtower for collision and another for distance from other turrets and change its color to red and transparent if it is invalid)
@@ -133,10 +136,15 @@ func airdash():
 	airdash_direction = transform.basis
 	velocity.x += airdash_vector.x 
 	velocity.z += airdash_vector.z 
+	%airdash.volume_db = randf() * 4 - 25
+	%airdash.pitch_scale = randf() * 0.5 - 0.25 + 1
+	%airdash.play()
 
 
 func grab_coin():
 	coins+=1
+	%collect_sound.volume_db = randf() * 4 - 20
+	%collect_sound.play()
 
 func get_coins():
 	return coins

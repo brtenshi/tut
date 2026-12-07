@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://dmh5lr1au5gcx"]
 
 [ext_resource type="PackedScene" uid="uid://do8a58e435une" path="res://player/player.tscn" id="1_80nbo"]
-[ext_resource type="Texture2D" uid="uid://dck77v48xmsex" path="res://level/checkboard.png" id="1_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://dck77v48xmsex" path="res://checkboard.png" id="1_e2o6t"]
 [ext_resource type="Material" uid="uid://cw3bxt8y0ecqi" path="res://bridge.tres" id="1_feb5d"]
 [ext_resource type="Script" uid="uid://bgy4n4vjs2hba" path="res://game.gd" id="1_ryrav"]
-[ext_resource type="PackedScene" uid="uid://omhbxdops560" path="res://Currency/coin.tscn" id="7_eow3j"]
 [ext_resource type="PackedScene" uid="uid://icjrhyhiqug2" path="res://Towers/main_tower.tscn" id="9_vef74"]
 [ext_resource type="PackedScene" uid="uid://nig3tvxblt2q" path="res://enemy/spawner/enemy_spawner.tscn" id="10_hve3p"]
 
@@ -81,35 +80,79 @@ collision_mask = 0
 size = Vector3(103, 3, 84)
 material = ExtResource("1_feb5d")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=197245828]
+[node name="Floor" type="CSGBox3D" parent="Floor" unique_id=1260562718]
+transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, 42, 2.0550003, 1.1)
+use_collision = true
+collision_mask = 0
+size = Vector3(103, 9, 84)
+material = ExtResource("1_feb5d")
+
+[node name="min_jump_height" type="CSGBox3D" parent="Floor" unique_id=1249764085]
+transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, 42, 2.0550003, 64.1)
+use_collision = true
+collision_mask = 0
+size = Vector3(103, 9, 84)
+material = ExtResource("1_feb5d")
+
+[node name="max_jump_height" type="CSGBox3D" parent="Floor" unique_id=1510740849]
+transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, 42, 2.6100001, 130.09999)
+use_collision = true
+collision_mask = 0
+size = Vector3(103, 15, 84)
+material = ExtResource("1_feb5d")
+
+[node name="max_jump_height2" type="CSGBox3D" parent="Floor" unique_id=868358661]
+transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, 42, 2.6100001, -13.900003)
+use_collision = true
+collision_mask = 0
+size = Vector3(103, 15, 84)
+material = ExtResource("1_feb5d")
+
+[node name="max_jump_height4" type="CSGBox3D" parent="Floor" unique_id=1748589731]
+transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, 6.3175, 2.6100001, -31.900003)
+use_collision = true
+collision_mask = 0
+size = Vector3(132, 15, 84)
+material = ExtResource("1_feb5d")
+
+[node name="max_jump_height3" type="CSGBox3D" parent="Floor" unique_id=2063580967]
+transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, 35.0625, 3.0725002, -30.565004)
+use_collision = true
+collision_mask = 0
+size = Vector3(178, 20, 102)
+material = ExtResource("1_feb5d")
+
+[node name="walls" type="Node3D" parent="." unique_id=209345635]
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="walls" unique_id=197245828]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 13, 41.0995)
 use_collision = true
 collision_mask = 0
 size = Vector3(102.5, 32, 0.001)
 material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1518109868]
+[node name="CSGBox3D3" type="CSGBox3D" parent="walls" unique_id=1518109868]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.9995, 13.5, -0.3500023)
 use_collision = true
 collision_mask = 0
 size = Vector3(0.001, 31, 83.1)
 material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1994054209]
+[node name="CSGBox3D5" type="CSGBox3D" parent="walls" unique_id=1994054209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19392776, 13.417418, -40.930386)
 use_collision = true
 collision_mask = 0
 size = Vector3(103.6, 31, 0.001)
 material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=198798020]
+[node name="CSGBox3D6" type="CSGBox3D" parent="walls" unique_id=198798020]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.987854, 28.835335, 1.1382294)
 use_collision = true
 collision_mask = 0
 size = Vector3(118, 0.001, 91)
 material = SubResource("StandardMaterial3D_80nbo")
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1121857891]
+[node name="CSGBox3D4" type="CSGBox3D" parent="walls" unique_id=1121857891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.9995, 13.5, -0.8499985)
 use_collision = true
 collision_mask = 0
@@ -132,7 +175,7 @@ transform = Transform3D(1, 0, 0, 0, -0.37460664, 0.92718387, 0, -0.92718387, -0.
 
 [node name="round_timer" type="Timer" parent="." unique_id=812880540]
 unique_name_in_owner = true
-wait_time = 20.0
+wait_time = 5.0
 one_shot = true
 
 [node name="main_tower" parent="." unique_id=1044767056 instance=ExtResource("9_vef74")]
@@ -151,30 +194,30 @@ speed_increase_threshhold = 15.0
 speed_increase = 0.95
 
 [node name="enemy_spawner1" parent="Spawners" unique_id=214240855 instance=ExtResource("10_hve3p")]
-transform = Transform3D(0.76604444, 0, 0.6427875, 0, 1, 0, -0.6427875, 0, 0.76604444, 49.951904, 1.2503722, 40.450565)
+transform = Transform3D(0.80307674, 0, 0.5958755, 0, 1, 0, -0.5958755, 0, 0.80307674, 50.251915, 1.2503719, 40.150562)
 wait_time = 4.0
 speed_increase_threshhold = 5.0
 
 [node name="enemy_spawner2" parent="Spawners" unique_id=1918010677 instance=ExtResource("10_hve3p")]
-transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 49.901905, 1.2503719, 0.3005638)
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 49.901905, 2.650372, 0.3005638)
 start_round = 4.0
 wait_time = 6.0
 speed_increase_threshhold = 6.0
 
 [node name="enemy_spawner3" parent="Spawners" unique_id=1845446895 instance=ExtResource("10_hve3p")]
-transform = Transform3D(-0.6427876, 0, 0.76604456, 0, 1, 0, -0.76604456, 0, -0.6427876, 50.151905, 1.2503719, -40.316097)
-start_round = 6.0
+transform = Transform3D(-0.6427876, 0, 0.76604456, 0, 1, 0, -0.76604456, 0, -0.6427876, 50.151905, 4.650372, -40.316097)
+start_round = 1.0
 speed_increase_threshhold = 5.0
 speed_increase = 0.8
 
 [node name="enemy_spawner4" parent="Spawners" unique_id=884769674 instance=ExtResource("10_hve3p")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.351902, 1.2503722, -39.816097)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.351902, 3.6503723, -39.816097)
 start_round = 7.0
 speed_increase_threshhold = 4.0
 speed_increase = 0.8
 
 [node name="enemy_spawner5" parent="Spawners" unique_id=460732108 instance=ExtResource("10_hve3p")]
-transform = Transform3D(-0.7660445, 0, -0.6427875, 0, 1, 0, 0.6427875, 0, -0.7660445, -50.498074, 1.2503719, -40.599438)
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, -50.09809, 1.2503719, -40.099434)
 start_round = 8.0
 speed_increase_threshhold = 3.0
 speed_increase = 0.8
@@ -187,7 +230,7 @@ speed_increase_threshhold = 5.0
 speed_increase = 0.75
 
 [node name="enemy_spawner7" parent="Spawners" unique_id=1437195705 instance=ExtResource("10_hve3p")]
-transform = Transform3D(0.70710677, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.70710677, -50.448097, 1.2503722, 40.450565)
+transform = Transform3D(0.64278764, 0, -0.7660445, 0, 1, 0, 0.7660445, 0, 0.64278764, -50.148098, 1.2503719, 40.150562)
 start_round = 10.0
 speed_increase_threshhold = 9.0
 speed_increase = 0.5
@@ -198,27 +241,27 @@ start_round = 20.0
 wait_time = 2.0
 
 [node name="enemy_spawner9" parent="Spawners" unique_id=1001506297 instance=ExtResource("10_hve3p")]
-transform = Transform3D(0.76604444, 0, 0.6427875, 0, 1, 0, -0.6427875, 0, 0.76604444, 49.952, 11.25, 40.451)
+transform = Transform3D(0.80307674, 0, 0.5958755, 0, 1, 0, -0.5958755, 0, 0.80307674, 50.251987, 11.25, 40.151005)
 start_round = 20.0
 wait_time = 2.0
 
 [node name="enemy_spawner10" parent="Spawners" unique_id=643388656 instance=ExtResource("10_hve3p")]
-transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 49.901905, 11.250372, 0.3005638)
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 49.901905, 12.650372, 0.3005638)
 start_round = 20.0
 wait_time = 2.0
 
 [node name="enemy_spawner11" parent="Spawners" unique_id=1022035074 instance=ExtResource("10_hve3p")]
-transform = Transform3D(-0.6427876, 0, 0.76604456, 0, 1, 0, -0.76604456, 0, -0.6427876, 50.151997, 11.25, -40.315998)
-start_round = 20.0
+transform = Transform3D(-0.6427876, 0, 0.76604456, 0, 1, 0, -0.76604456, 0, -0.6427876, 50.151997, 14.65, -40.315998)
+start_round = 1.0
 wait_time = 2.0
 
 [node name="enemy_spawner12" parent="Spawners" unique_id=257753037 instance=ExtResource("10_hve3p")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.351902, 11.250372, -39.816097)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.351902, 13.650372, -39.816097)
 start_round = 20.0
 wait_time = 2.0
 
 [node name="enemy_spawner13" parent="Spawners" unique_id=1519022994 instance=ExtResource("10_hve3p")]
-transform = Transform3D(-0.7660445, 0, -0.6427875, 0, 1, 0, 0.6427875, 0, -0.7660445, -50.49802, 11.25, -40.598995)
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, -50.098, 11.25, -40.099)
 start_round = 20.0
 wait_time = 2.0
 
@@ -228,12 +271,9 @@ start_round = 20.0
 wait_time = 2.0
 
 [node name="enemy_spawner15" parent="Spawners" unique_id=74097915 instance=ExtResource("10_hve3p")]
-transform = Transform3D(0.70710677, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.70710677, -50.448097, 11.250372, 40.450565)
+transform = Transform3D(0.64278764, 0, -0.7660445, 0, 1, 0, 0.7660445, 0, 0.64278764, -50.148098, 11.250372, 40.150562)
 start_round = 20.0
 wait_time = 2.0
-
-[node name="Coin" parent="." unique_id=2143064371 instance=ExtResource("7_eow3j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 24)
 
 [connection signal="body_entered" from="killplane" to="." method="_on_killplane_body_entered"]
 [connection signal="timeout" from="round_timer" to="." method="_on_timer_timeout"]

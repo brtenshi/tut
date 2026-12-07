@@ -29,8 +29,9 @@ func _physics_process(_delta):
 		model.change_color(1, 0, 0)
 
 func _on_timer_timeout() -> void:
-	if (roundnum >= start_round):
+	if (roundnum >= start_round) and !active:
 		active = true
+		%activation.play()
 	if active:
 		model.change_color(1, 0, 0)
 		if !pause:

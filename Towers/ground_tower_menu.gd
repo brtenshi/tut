@@ -32,8 +32,11 @@ func _on_heal_pressed() -> void:
 		tower.heal()
 		player.coins -= tower.heal_cost
 		player.unpause()
+		tower.interacting = false
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		self.hide()
+	else:
+		%deny.play()
 
 
 func _on_up_health_pressed() -> void:
@@ -41,8 +44,11 @@ func _on_up_health_pressed() -> void:
 		tower.upHealth()
 		player.coins -= tower.UpHealth_cost
 		player.unpause()
+		tower.interacting = false
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		self.hide()
+	else:
+		%deny.play()
 
 
 func _on_up_dmg_pressed() -> void:
@@ -50,12 +56,16 @@ func _on_up_dmg_pressed() -> void:
 		tower.upDmg()
 		player.coins -= tower.UpDmg_cost
 		player.unpause()
+		tower.interacting = false
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		self.hide()
+	else:
+		%deny.play()
 
 
 func _on_refund_pressed() -> void:
 	tower.refund()
 	player.unpause()
+	tower.interacting = false
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	self.hide()
