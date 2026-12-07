@@ -87,6 +87,20 @@ collision_mask = 0
 size = Vector3(103, 9, 84)
 material = ExtResource("1_feb5d")
 
+[node name="Floor2" type="CSGBox3D" parent="Floor" unique_id=309551170]
+transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, -34.0815, 2.0550003, -18.8575)
+use_collision = true
+collision_mask = 0
+size = Vector3(183.2, 9, 25)
+material = ExtResource("1_feb5d")
+
+[node name="Floor3" type="CSGBox3D" parent="Floor" unique_id=104521117]
+transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, 0.7159977, 1.7035003, -22.0575)
+use_collision = true
+collision_mask = 0
+size = Vector3(193.2, 5.2000003, 25)
+material = ExtResource("1_feb5d")
+
 [node name="min_jump_height" type="CSGBox3D" parent="Floor" unique_id=1249764085]
 transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, 42, 2.0550003, 64.1)
 use_collision = true
@@ -109,10 +123,10 @@ size = Vector3(103, 15, 84)
 material = ExtResource("1_feb5d")
 
 [node name="max_jump_height4" type="CSGBox3D" parent="Floor" unique_id=1748589731]
-transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, 6.3175, 2.6100001, -31.900003)
+transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, 0.7212502, 2.6100001, -31.900003)
 use_collision = true
 collision_mask = 0
-size = Vector3(132, 15, 84)
+size = Vector3(193.5, 15, 84)
 material = ExtResource("1_feb5d")
 
 [node name="max_jump_height3" type="CSGBox3D" parent="Floor" unique_id=2063580967]
@@ -120,6 +134,13 @@ transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, 35.0625, 3.072500
 use_collision = true
 collision_mask = 0
 size = Vector3(178, 20, 102)
+material = ExtResource("1_feb5d")
+
+[node name="max_jump_height5" type="CSGBox3D" parent="Floor" unique_id=1779560329]
+transform = Transform3D(0.185, 0, 0, 0, 0.185, 0, 0, 0, 0.185, -34.074997, 2.98, -30.565004)
+use_collision = true
+collision_mask = 0
+size = Vector3(183, 19, 102)
 material = ExtResource("1_feb5d")
 
 [node name="walls" type="Node3D" parent="." unique_id=209345635]
@@ -206,7 +227,7 @@ speed_increase_threshhold = 6.0
 
 [node name="enemy_spawner3" parent="Spawners" unique_id=1845446895 instance=ExtResource("10_hve3p")]
 transform = Transform3D(-0.6427876, 0, 0.76604456, 0, 1, 0, -0.76604456, 0, -0.6427876, 50.151905, 4.650372, -40.316097)
-start_round = 1.0
+start_round = 6.0
 speed_increase_threshhold = 5.0
 speed_increase = 0.8
 
@@ -217,7 +238,7 @@ speed_increase_threshhold = 4.0
 speed_increase = 0.8
 
 [node name="enemy_spawner5" parent="Spawners" unique_id=460732108 instance=ExtResource("10_hve3p")]
-transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, -50.09809, 1.2503719, -40.099434)
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, -50.09809, 4.4503717, -40.099434)
 start_round = 8.0
 speed_increase_threshhold = 3.0
 speed_increase = 0.8
@@ -252,7 +273,7 @@ wait_time = 2.0
 
 [node name="enemy_spawner11" parent="Spawners" unique_id=1022035074 instance=ExtResource("10_hve3p")]
 transform = Transform3D(-0.6427876, 0, 0.76604456, 0, 1, 0, -0.76604456, 0, -0.6427876, 50.151997, 14.65, -40.315998)
-start_round = 1.0
+start_round = 20.0
 wait_time = 2.0
 
 [node name="enemy_spawner12" parent="Spawners" unique_id=257753037 instance=ExtResource("10_hve3p")]
@@ -261,7 +282,7 @@ start_round = 20.0
 wait_time = 2.0
 
 [node name="enemy_spawner13" parent="Spawners" unique_id=1519022994 instance=ExtResource("10_hve3p")]
-transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, -50.098, 11.25, -40.099)
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, -50.098, 14.450001, -40.099)
 start_round = 20.0
 wait_time = 2.0
 

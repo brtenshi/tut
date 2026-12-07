@@ -77,11 +77,10 @@ func _physics_process(delta):
 	move_and_slide()
 	
 	if !paused:
-		if Input.is_action_pressed("shoot") and %BulletTimer.is_stopped() and placingTurret == null:
-			#shoot_bullet()
+		if Input.is_action_just_pressed("shoot") and %BulletTimer.is_stopped() and placingTurret == null:
 			%stick_model.hit(melee_dmg)
 			%BulletTimer.start()
-		if Input.is_action_just_pressed("place_turret"):
+		if Input.is_action_just_pressed("place_turret") or (Input.is_action_just_pressed("shoot") and placingTurret != null):
 			if placingTurret == null:
 				place_turret()
 			else:
@@ -95,13 +94,13 @@ func _physics_process(delta):
 
 
 #input functions
-func shoot_bullet():
-	const BULLET_3D = preload("uid://elhildpxvgrg")
-	var new_bullet = BULLET_3D.instantiate()
-	%Marker3D.add_child(new_bullet)
-	new_bullet.global_transform = %Marker3D.global_transform
-	%BulletTimer.start()
-	%AudioStreamPlayer.play()
+#func shoot_bullet():
+	#const BULLET_3D = preload("uid://elhildpxvgrg")
+	#var new_bullet = BULLET_3D.instantiate()
+	#%Marker3D.add_child(new_bullet)
+	#new_bullet.global_transform = %Marker3D.global_transform
+	#%BulletTimer.start()
+	#%AudioStreamPlayer.play()
 
 func place_turret():
 	const turret = preload("res://Towers/tower.tscn")
