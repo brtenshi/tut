@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 @onready var game = get_node("/root/Game")
-@export var starting_coins = 15
+@export var starting_coins = 50
 @export var tower_cost = 5
 @export var melee_dmg = 1.0
 @export var airdash_speed = 20
@@ -83,6 +83,9 @@ func _physics_process(delta):
 		if Input.is_action_just_pressed("place_turret") or (Input.is_action_just_pressed("shoot") and placingTurret != null):
 			if placingTurret == null:
 				place_turret()
+				if interacting != null and interacting.has_method("disable_outline"):
+					interacting.disable_outline()
+				interacting = placingTurret
 			else:
 				set_turret(placingTurret)
 				%stick_model.swing()
@@ -134,13 +137,16 @@ func place_turret():
 			%deny.play()
 
 func set_turret(turret):
-	#conditions for if turret can spawn (probably add an area to groundtower for collision and another for distance from other turrets and change its color to red and transparent if it is invalid)
-	if turret.has_method("activate"):
-		turret.activate()
-		coins -= tower_cost
-	turret.reparent(game, true)
-	if placingTurret:
-		placingTurret = null
+	if coins >= tower_cost: #one last check just in case
+		#conditions for if turret can spawn (probably add an area to groundtower for collision and another for distance from other turrets and change its color to red and transparent if it is invalid)
+		if turret.has_method("activate"):
+			turret.activate()
+			coins -= tower_cost
+		turret.reparent(game, true)
+		if placingTurret:
+			placingTurret = null
+	elif placingTurret:
+		cancel_turret(placingTurret)
 
 func cancel_turret(turret):
 	turret.queue_free()

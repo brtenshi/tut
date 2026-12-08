@@ -11,11 +11,11 @@ var type = null
 var active = false
 @export var max_health = 25.0
 var health = max_health
-@export var heal_cost = 4
+@export var heal_cost = 3
 @export var UpHealth_cost = 5
 @export var UpDmg_cost = 5
 var cost = 5
-var base_refund_price = ceil(cost/2.0)
+var base_refund_price = floor(cost/2.0)
 var refund_price = base_refund_price
 var health_up = false 
 @export var health_upgrade_factor = 2.0
@@ -120,12 +120,12 @@ func update_status():
 	elif health_up:
 		change_color(0.0,0.0,0.78,1.0)
 		refund_price = 2 * base_refund_price
-		heal_cost = floor(heal_cost * 1.5)
+		heal_cost = ceil(heal_cost * 1.5)
 		UpDmg_cost = floor(UpDmg_cost * 1.5)
 	elif dmg_up:
 		change_color(0.78,0.0,0.0,1.0)
 		refund_price = 2 * base_refund_price
-		heal_cost = floor(heal_cost * 1.5) 
+		heal_cost = ceil(heal_cost * 1.5) 
 		UpHealth_cost = floor(UpHealth_cost * 1.5)
 	else:
 		change_color(0.78,0.0,0.78,1.0)
@@ -133,12 +133,13 @@ func update_status():
 
 
 func interact(body):
-	if body.has_method("pause"):
-		body.pause()
-	ground_tower_menu.update_labels()
-	ground_tower_menu.show()
-	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
-	interacting = true
+	if active:
+		if body.has_method("pause"):
+			body.pause()
+		ground_tower_menu.update_labels()
+		ground_tower_menu.show()
+		Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
+		interacting = true
 
 
 func heal():
